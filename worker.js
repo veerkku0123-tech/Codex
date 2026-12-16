@@ -130,10 +130,12 @@ export default {
 
     const action = url.pathname.slice(5).split("/")[0] || "";
 
-    if (action === "health") return jsonRes({ ok: true, brand: "VEER" });
+    if (action === "health") return jsonRes({ ok: true, brand: "VEER FREE BATCH" });
 
     if (action === "img") {
-      const imgUrl = url.searchParams.get("url") || "";
+      const p = (url.searchParams.get("p") || "").replace(/^\/+/, "");
+      const raw = url.searchParams.get("url") || "";
+      const imgUrl = p ? `https://stream.codextrms.in/image/${p}` : raw;
       if (!imgUrl.startsWith("http")) return Response.redirect("https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg", 302);
       return proxyImage(imgUrl);
     }

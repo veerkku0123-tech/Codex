@@ -413,15 +413,17 @@ function toggleTheme(){
 function saveState(){
   try {
     state.scrollY = window.scrollY || 0;
-    localStorage.setItem(KEYS.STATE, JSON.stringify({
+    sessionStorage.setItem(KEYS.STATE, JSON.stringify({
       view: state.view, batchId: state.batchId, folderIds: state.folderIds,
       tab: state.tab, homeSearch: state.homeSearch, homeFilter: state.homeFilter,
-      homeSort: state.homeSort, scrollY: state.scrollY
+      homeSort: state.homeSort, batchSearch: state.batchSearch, scrollY: state.scrollY
     }));
   } catch(_) {}
 }
 let scTimer = null;
 window.addEventListener('scroll', () => { clearTimeout(scTimer); scTimer = setTimeout(saveState, 160); }, {passive:true});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveState(); });
+window.addEventListener('pagehide', saveState);
 
 function closeWelcome(){
   document.getElementById('welcomeModal').classList.remove('open');
@@ -430,12 +432,7 @@ function closeWelcome(){
 
 // ─── 1-Step Back Navigation ───
 function buildHash(s){
-  if (s.view !== 'batch' || !s.batchId) return '#home';
-  let h = '#batch/' + encodeURIComponent(s.batchId);
-  if (s.folderIds && s.folderIds.length) h += '/f/' + s.folderIds.map(encodeURIComponent).join('/');
-  if (s.lessonId) h += '~play/' + encodeURIComponent(s.lessonId);
-  if (s.pdfId) h += '~pdf/' + encodeURIComponent(s.pdfId);
-  return h;
+  return location.pathname || '/';
 }
 function snapState(){
   return {
@@ -923,7 +920,10 @@ async function resolveMediaUrl(batchId, kind, id, permanentUrl, force=false){
     return { ok: true, url: permanentUrl, external: true };
   }
   try {
-    const r = await fetch(`/api/resolve?batchId=${encodeURIComponent(batchId)}&kind=${kind}&id=${encodeURIComponent(id)}&force=${force?1:0}`);
+    const r = await fetch(
+      `/api/resolve?batchId=${encodeURIComponent(batchId)}&kind=${kind}&id=${encodeURIComponent(id)}&force=${force?1:0}&_t=${Date.now()}`,
+      { cache: 'no-store' }
+    );
     if (r.ok) {
       const j = await r.json();
       if (j && j.ok && j.url) return j;
@@ -932,25 +932,95 @@ async function resolveMediaUrl(batchId, kind, id, permanentUrl, force=false){
   return { ok: false, url: '' };
 }
 
-let retriedVidKey = '';
-async function loadActiveVideo(force=false){
+let vidLoadToken = 0;
+let vidWatchdog = null;
+const MAX_AUTO_FRESH = 3;
+
+function clearVidWatchdog(){
+  if (vidWatchdog) { clearTimeout(vidWatchdog); vidWatchdog = null; }
+}
+
+async function loadActiveVideo(force=false, attempt=0){
   const v = document.getElementById('videoEl');
   const st = document.getElementById('videoStatus');
-  if (!v || !activeLesson) return;
-  const key = currentBatch.id + ':' + activeLesson.id;
-  st.textContent = force ? 'Refreshing signed link...' : 'Connecting HD stream...';
+  if (!v || !activeLesson || !currentBatch) return;
 
-  const res = await resolveMediaUrl(currentBatch.id, 'v', activeLesson.id, activeLesson.url || '', force);
+  clearVidWatchdog();
+  const myToken = ++vidLoadToken;
+  const key = currentBatch.id + ':' + activeLesson.id;
+
+  const scheduleAutoFresh = (reason) => {
+    clearVidWatchdog();
+    if (myToken !== vidLoadToken || !activeLesson) return;
+    const curV = document.getElementById('videoEl');
+    if (curV && curV.currentTime > 3) {
+      watchPos[key] = Math.floor(curV.currentTime);
+      try { localStorage.setItem(KEYS.POS, JSON.stringify(watchPos)); } catch(_) {}
+    }
+    if (attempt < MAX_AUTO_FRESH) {
+      const nextTry = attempt + 1;
+      const delayMs = 700 * nextTry;
+      if (st) st.textContent = `${reason} — Auto fresh link (${nextTry}/${MAX_AUTO_FRESH})...`;
+      vidWatchdog = setTimeout(() => {
+        if (myToken === vidLoadToken && activeLesson) {
+          loadActiveVideo(true, nextTry);
+        }
+      }, delayMs);
+    } else if (st) {
+      st.textContent = 'Stream load nahi ho paya — "Fresh Link" tap karein ya Download MP4 use karein.';
+    }
+  };
+
+  st.textContent = attempt > 0
+    ? `Auto-fetching fresh link (${attempt}/${MAX_AUTO_FRESH})...`
+    : (force ? 'Refreshing signed link...' : 'Connecting HD stream...');
+
+  const res = await resolveMediaUrl(currentBatch.id, 'v', activeLesson.id, activeLesson.url || '', force || attempt > 0);
+  if (myToken !== vidLoadToken || !activeLesson) return;
+
   if (!res.ok || !res.url) {
-    st.textContent = 'Stream unavailable right now. Tap "Fresh Link" to retry.';
+    scheduleAutoFresh('Link response fail');
     return;
   }
+
+  let settled = false;
+  v.onerror = null;
+  v.onloadedmetadata = null;
+  v.oncanplay = null;
+  v.onplaying = null;
+  v.onstalled = null;
+
   v.src = res.url;
+  v.load();
+
+  // Watchdog: agar 8 sec me video metadata/frame load na ho to khud fresh link try kare
+  vidWatchdog = setTimeout(() => {
+    if (myToken !== vidLoadToken || settled) return;
+    if (v.readyState < 2 && v.currentTime === 0) {
+      scheduleAutoFresh('Video start timeout');
+    }
+  }, 8500);
+
   v.onloadedmetadata = () => {
+    if (myToken !== vidLoadToken) return;
     v.playbackRate = state.speed;
     const t = watchPos[key];
     if (t && t > 5 && v.duration && t < v.duration - 10) v.currentTime = t;
   };
+
+  v.oncanplay = () => {
+    if (myToken !== vidLoadToken) return;
+    settled = true;
+    clearVidWatchdog();
+  };
+
+  v.onplaying = () => {
+    if (myToken !== vidLoadToken) return;
+    settled = true;
+    clearVidWatchdog();
+    st.textContent = attempt > 0 ? 'Playing HD stream (Auto Fresh Link).' : 'Playing HD stream via VEER Edge.';
+  };
+
   let lastT = 0;
   v.ontimeupdate = () => {
     const now = Date.now();
@@ -964,17 +1034,25 @@ async function loadActiveVideo(force=false){
       }
     }
   };
+
   v.onerror = () => {
-    if (!force && retriedVidKey !== key) {
-      retriedVidKey = key;
-      st.textContent = 'Auto-refreshing signed link...';
-      loadActiveVideo(true);
-    } else {
-      st.textContent = 'Playback failed — tap "Fresh Link" or use Download MP4.';
-    }
+    if (myToken !== vidLoadToken) return;
+    scheduleAutoFresh('Stream error');
   };
-  v.play().catch(()=>{});
-  st.textContent = 'Playing HD stream via VEER Edge.';
+
+  const playPromise = v.play();
+  if (playPromise && typeof playPromise.catch === 'function') {
+    playPromise.catch((err) => {
+      if (myToken !== vidLoadToken) return;
+      if (err && err.name === 'NotAllowedError') {
+        settled = true;
+        clearVidWatchdog();
+        st.textContent = 'Stream ready — video par tap karke play karein.';
+      } else if (err && err.name !== 'AbortError') {
+        scheduleAutoFresh('Play error');
+      }
+    });
+  }
 }
 
 async function loadSplitPdf(){
@@ -1132,31 +1210,27 @@ document.getElementById('btnPdfWeb').addEventListener('click', () => setPdfMode(
 document.getElementById('btnPdfGview').addEventListener('click', () => setPdfMode('gview'));
 window.addEventListener('keydown', e => { if (e.key === 'Escape' && state.pdfId) uiBack(); });
 
-function parseHash(){
-  const h = location.hash || '';
-  if (!h.startsWith('#batch/')) return null;
-  const base = h.split('~')[0];
-  const parts = base.slice(7).split('/f/');
-  const batchId = decodeURIComponent(parts[0] || '');
-  const folderIds = parts[1] ? parts[1].split('/').filter(Boolean).map(decodeURIComponent) : [];
-  return { view:'batch', batchId, folderIds };
-}
-
 async function init(){
   updateThemeIcon();
+  try { localStorage.removeItem(KEYS.STATE); } catch(_) {}
   if (!sessionStorage.getItem('veer_welcome_v3')) {
     document.getElementById('welcomeModal').classList.add('open');
   }
-  const fromHash = parseHash();
   let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(KEYS.STATE) || 'null'); } catch(_) {}
+  try { saved = JSON.parse(sessionStorage.getItem(KEYS.STATE) || 'null'); } catch(_) {}
 
-  if (fromHash && fromHash.batchId) {
-    state.view = 'batch'; state.batchId = fromHash.batchId; state.folderIds = fromHash.folderIds;
-  } else if (saved && saved.view === 'batch' && saved.batchId) {
+  if (saved && saved.view === 'batch' && saved.batchId) {
     Object.assign(state, saved);
   } else if (saved) {
-    Object.assign(state, saved); state.view = 'home';
+    Object.assign(state, saved);
+    state.view = 'home';
+  } else {
+    state.view = 'home';
+    state.batchId = '';
+    state.folderIds = [];
+    state.homeFilter = 'all';
+    state.homeSearch = '';
+    state.scrollY = 0;
   }
 
   history.replaceState(snapState(), '', buildHash(state));

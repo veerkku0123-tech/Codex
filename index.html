@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>VEER</title>
+<meta name="description" content="VEER - Structured study batches, chapter-wise HD lectures, split-screen PDF notes, and offline bookmarking.">
+<link rel="icon" type="image/jpeg" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>
+try {
+  const th = localStorage.getItem('veer_theme_v1') || 'dark';
+  document.documentElement.classList.toggle('dark', th === 'dark');
+} catch(_) {}
+</script>
+<style>
+:root{
+  --bg:#f8fafc;--card:#ffffff;--card-sub:#f1f5f9;--card-deep:#f8fafc;
+  --border:#e2e8f0;--border-h:#cbd5e1;--border-sky:#bae6fd;
+  --text:#0f172a;--text-2:#334155;--muted:#64748b;--muted-2:#94a3b8;
+  --sky:#0284c7;--sky-h:#0369a1;--sky-bg:#f0f9ff;--sky-bg-h:#e0f2fe;--sky-txt:#0369a1;
+  --btn-pri-bg:#0f172a;--btn-pri-txt:#ffffff;--btn-pri-h:#1e293b;
+  --tg-bg:#0284c7;--tg-h:#0369a1;--tg-txt:#ffffff;
+  --em-bg:#ecfdf5;--em-border:#a7f3d0;--em-txt:#047857;--em-icon:#059669;
+  --seg-bg:rgba(226,232,240,.7);--seg-act:#ffffff;--seg-act-txt:#0f172a;
+  --nav-bg:rgba(255,255,255,.95);--rose-bg:#fff1f2;--rose-border:#fecdd3;--rose-txt:#be123c;
+}
+html.dark{
+  --bg:#020618;--card:#0f172a;--card-sub:#1e293b;--card-deep:#020618;
+  --border:#1e293b;--border-h:#334155;--border-sky:#075985;
+  --text:#f8fafc;--text-2:#cbd5e1;--muted:#94a3b8;--muted-2:#64748b;
+  --sky:#38bdf8;--sky-h:#7dd3fc;--sky-bg:rgba(8,47,73,.6);--sky-bg-h:rgba(12,74,110,.6);--sky-txt:#7dd3fc;
+  --btn-pri-bg:#0ea5e9;--btn-pri-txt:#020618;--btn-pri-h:#38bdf8;
+  --tg-bg:#0ea5e9;--tg-h:#38bdf8;--tg-txt:#020618;
+  --em-bg:rgba(6,78,59,.4);--em-border:#065f46;--em-txt:#6ee7b7;--em-icon:#34d399;
+  --seg-bg:#1e293b;--seg-act:#020618;--seg-act-txt:#f1f5f9;
+  --nav-bg:rgba(2,6,24,.95);--rose-bg:rgba(77,2,24,.35);--rose-border:rgba(139,8,54,.6);--rose-txt:#fda4af;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text);font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,.font-display{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;text-wrap:balance}
+.font-mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+img,svg{display:block;max-width:100%}
+
+/* Layout */
+.app-shell{min-height:100vh;display:flex;flex-direction:column}
+.container{width:100%;max-width:80rem;margin:0 auto;padding:0 1rem}
+@media(min-width:640px){.container{padding:0 1.5rem}}
+
+/* Sticky Navbar (exact same UI) */
+.navbar{position:sticky;top:0;z-index:40;background:var(--nav-bg);border-bottom:1px solid var(--border);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.navbar-in{height:3.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav-brand{display:flex;align-items:center;gap:.65rem;cursor:pointer;min-width:0}
+.nav-brand img{width:2rem;height:2rem;border-radius:.5rem;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
+.nav-brand span{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:1rem;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-links{display:flex;align-items:center;gap:.25rem}
+@media(min-width:640px){.nav-links{gap:.5rem}}
+.nav-link{padding:.45rem .65rem;border-radius:.5rem;font-size:.82rem;font-weight:500;color:var(--text-2);transition:color .15s,background .15s;white-space:nowrap}
+.nav-link:hover{color:var(--text);background:var(--card-sub)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;border-radius:.5rem;border:1px solid var(--border);background:var(--card);color:var(--text-2);transition:.15s;flex-shrink:0}
+.icon-btn:hover{background:var(--card-sub);color:var(--text)}
+
+main.main-wrap{flex:1;padding:1.5rem 0 3rem}
+@media(min-width:640px){main.main-wrap{padding:2rem 0 3.5rem}}
+
+/* Hero Card */
+.card{border-radius:.75rem;border:1px solid var(--border);background:var(--card)}
+.hero{padding:1.5rem}
+@media(min-width:640px){.hero{padding:2rem}}
+.hero-in{display:flex;flex-direction:column;gap:1.25rem}
+@media(min-width:1024px){.hero-in{flex-direction:row;align-items:center;justify-content:space-between}}
+.hero h1{font-size:1.5rem;font-weight:700;letter-spacing:-.025em;line-height:1.25}
+@media(min-width:640px){.hero h1{font-size:1.875rem}}
+.hero p{margin-top:.5rem;font-size:.875rem;line-height:1.625;color:var(--text-2);max-width:42rem}
+@media(min-width:640px){.hero p{font-size:1rem}}
+.hero-btns{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;flex-shrink:0}
+
+/* Buttons (exact same heights & colors) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:40px;padding:.5rem .9rem;border-radius:.5rem;font-size:.75rem;font-weight:600;transition:background .15s,border-color .15s,color .15s;white-space:nowrap;flex-shrink:0}
+.btn-lg{min-height:42px;padding:.5rem 1rem;font-size:.875rem}
+.btn-tg{background:var(--tg-bg);color:var(--tg-txt)}
+.btn-tg:hover{background:var(--tg-h)}
+.btn-wa{border:1px solid var(--border-h);background:var(--card);color:var(--text)}
+.btn-wa:hover{background:var(--card-sub)}
+.btn-pri{background:var(--btn-pri-bg);color:var(--btn-pri-txt)}
+.btn-pri:hover{background:var(--btn-pri-h)}
+.btn-sky{border:1px solid var(--border-sky);background:var(--sky-bg);color:var(--sky-txt)}
+.btn-sky:hover{background:var(--sky-bg-h)}
+.btn-out{border:1px solid var(--border);background:var(--card);color:var(--text-2)}
+.btn-out:hover{background:var(--card-sub);color:var(--text)}
+.btn-sq{min-width:40px;padding:0;justify-content:center}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Filter Row */
+.filter-row{display:flex;flex-direction:column;gap:.75rem;margin-top:2rem}
+@media(min-width:640px){.filter-row{flex-direction:row;align-items:center;justify-content:space-between}}
+.search-wrap{position:relative;flex:1;max-width:28rem}
+.search-wrap svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:1rem;height:1rem;color:var(--muted-2);pointer-events:none}
+.search-input{width:100%;border-radius:.5rem;border:1px solid var(--border);background:var(--card);padding:.625rem 1rem .625rem 2.5rem;font-size:.875rem;outline:none;transition:border-color .15s}
+.search-input::placeholder{color:var(--muted-2)}
+.search-input:focus{border-color:var(--sky)}
+.filter-right{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.seg{display:inline-flex;align-items:center;gap:.25rem;border-radius:.5rem;background:var(--seg-bg);padding:.25rem}
+.seg button{border-radius:.375rem;padding:.375rem .75rem;font-size:.75rem;font-weight:600;color:var(--muted);transition:.15s;white-space:nowrap}
+.seg button:hover{color:var(--text)}
+.seg button.active{background:var(--seg-act);color:var(--seg-act-txt);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.sort-sel{min-height:38px;border-radius:.5rem;border:1px solid var(--border);background:var(--card);padding:.375rem .75rem;font-size:.75rem;font-weight:500;color:var(--text-2);outline:none}
+.sort-sel:focus{border-color:var(--sky)}
+
+/* Batch Cards Grid (exact 1 -> 2 -> 3 -> 4 cols) */
+.batch-grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
+@media(min-width:520px){.batch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.batch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1280px){.batch-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bcard{display:flex;flex-direction:column;overflow:hidden;border-radius:.75rem;border:1px solid var(--border);background:var(--card);transition:border-color .15s}
+.bcard:hover{border-color:var(--border-h)}
+.bthumb{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:var(--card-deep);cursor:pointer}
+.bthumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.bcard:hover .bthumb img{transform:scale(1.03)}
+.bbody{display:flex;flex:1;flex-direction:column;justify-content:space-between;padding:1rem}
+.btitle{font-family:"Plus Jakarta Sans",sans-serif;font-size:1rem;font-weight:600;line-height:1.375;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.bmeta{margin-top:.375rem;display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:var(--muted)}
+.saved-lbl{font-weight:500;color:var(--sky)}
+.bacts{margin-top:1rem;display:flex;align-items:center;gap:.5rem}
+.bacts .btn-pri{flex:1}
+
+/* Batch Detail Header */
+.bhead{padding:1.25rem}
+.bhead-top{display:flex;flex-direction:column;gap:1rem}
+@media(min-width:640px){.bhead-top{flex-direction:row;align-items:center;justify-content:space-between}}
+.bhead-left{display:flex;align-items:flex-start;gap:.875rem;min-width:0}
+.back-sq{margin-top:.125rem;width:2.5rem;height:2.5rem;border-radius:.5rem;border:1px solid var(--border);background:var(--card-sub);color:var(--text);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s}
+.back-sq:hover{border-color:var(--border-h)}
+.bhead-title{font-size:1.25rem;font-weight:700;letter-spacing:-.025em;line-height:1.3}
+@media(min-width:640px){.bhead-title{font-size:1.5rem}}
+.bhead-meta{margin-top:.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.75rem;color:var(--muted)}
+.bhead-bar{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:.75rem}
+@media(min-width:640px){.bhead-bar{flex-direction:row;align-items:center;justify-content:space-between}}
+.bhead-bar .seg{align-self:flex-start;background:var(--card-deep);border:1px solid var(--border)}
+.bhead-bar .seg button.active{background:var(--card-sub);color:var(--text)}
+.bhead-search{position:relative;width:100%}
+@media(min-width:640px){.bhead-search{width:18rem}}
+.bhead-search input{background:var(--card-deep);padding:.5rem .75rem .5rem 2.25rem}
+.bhead-search svg{left:.75rem}
+
+/* Breadcrumbs */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem;font-size:.75rem;font-weight:500;color:var(--text-2);margin-top:1.25rem}
+.crumbs button{padding:.25rem .5rem;border-radius:.375rem;transition:.15s}
+.crumbs button:hover{background:var(--card-sub);color:var(--text)}
+.crumbs button.cur{font-weight:600;color:var(--text)}
+
+/* Folder Cards Grid (exact 340055.jpg look) */
+.fgrid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:1rem;margin-top:1.25rem}
+@media(min-width:640px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fcard{display:flex;align-items:center;gap:.875rem;padding:.875rem;border-radius:.75rem;border:1px solid var(--border);background:var(--card);text-align:left;width:100%;transition:border-color .15s}
+.fcard:hover{border-color:var(--sky)}
+.fthumb{width:5rem;height:3.5rem;border-radius:.5rem;overflow:hidden;background:var(--card-deep);flex-shrink:0}
+.fthumb img{width:100%;height:100%;object-fit:cover}
+.finfo{min-width:0;flex:1}
+.ftitle-row{display:flex;align-items:center;gap:.375rem}
+.ftitle-row svg{width:1rem;height:1rem;color:var(--sky);flex-shrink:0}
+.ftitle{font-family:"Plus Jakarta Sans",sans-serif;font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsub{margin-top:.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.75rem;color:var(--muted)}
+.fchev{width:1rem;height:1rem;color:var(--muted-2);flex-shrink:0;transition:transform .15s}
+.fcard:hover .fchev{transform:translateX(2px)}
+
+/* Lecture & PDF Rows */
+.sec-lbl{font-family:"Plus Jakarta Sans",sans-serif;font-size:.875rem;font-weight:600;color:var(--text-2);margin:1.5rem 0 .75rem}
+.item-list{display:flex;flex-direction:column;gap:.625rem;margin-top:1.25rem}
+.sec-lbl + .item-list{margin-top:0}
+.lcard{display:flex;flex-direction:column;justify-content:space-between;gap:1rem;padding:1rem;border-radius:.75rem;border:1px solid var(--border);background:var(--card);transition:border-color .15s}
+@media(min-width:640px){.lcard{flex-direction:row;align-items:center}}
+.lcard:hover{border-color:var(--border-h)}
+.lcard.is-playing{border-color:var(--sky)}
+.lleft{display:flex;align-items:flex-start;gap:.875rem;min-width:0;flex:1;cursor:pointer}
+@media(min-width:640px){.lleft{align-items:center}}
+.lthumb{width:6rem;height:4rem;border-radius:.5rem;overflow:hidden;background:var(--card-deep);flex-shrink:0}
+.lthumb img{width:100%;height:100%;object-fit:cover}
+.picon{width:2.75rem;height:2.75rem;border-radius:.5rem;background:var(--sky-bg);color:var(--sky-txt);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ltitle{font-family:"Plus Jakarta Sans",sans-serif;font-size:.875rem;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:640px){.ltitle{font-size:1rem}}
+.lmeta{margin-top:.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;font-size:.75rem;color:var(--muted)}
+.lacts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;flex-shrink:0}
+.done-badge{color:var(--em-icon);font-weight:600}
+
+/* Video Player + Split PDF (exact lg:grid-cols-12 / 7+5) */
+.player-wrap{margin-top:1.25rem;padding:1rem;border-radius:.75rem;border:1px solid var(--border);background:var(--card)}
+.player-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.875rem}
+.player-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:1024px){.player-grid.split{grid-template-columns:repeat(12,minmax(0,1fr))}.player-grid.split .p-vid-col{grid-column:span 7}.player-grid.split .p-pdf-col{grid-column:span 5}}
+.video-box{position:relative;aspect-ratio:16/9;width:100%;background:#000;border-radius:.75rem;overflow:hidden}
+.video-box video{width:100%;height:100%;background:#000}
+.player-bar{margin-top:.75rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.player-bar-grp{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.player-status{margin-top:.5rem;font-size:.75rem;color:var(--muted)}
+.split-pane{display:flex;flex-direction:column;height:520px;border-radius:.75rem;border:1px solid var(--border);background:var(--card-deep);overflow:hidden}
+@media(min-width:1024px){.split-pane{height:600px}}
+.split-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.625rem .875rem;border-bottom:1px solid var(--border);background:var(--card)}
+.split-pane iframe{flex:1;width:100%;border:0;background:#fff}
+
+/* Modals (Startup Welcome & Full PDF Viewer) */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(2,6,24,.75);backdrop-filter:blur(4px);padding:1rem}
+.modal.open{display:flex}
+.wmodal{position:relative;width:100%;max-width:28rem;border-radius:1rem;border:1px solid var(--border);background:var(--card);padding:1.5rem;text-align:center;box-shadow:0 25px 50px -12px rgba(0,0,0,.4)}
+@media(min-width:640px){.wmodal{padding:2rem}}
+.wclose{position:absolute;top:.875rem;right:.875rem;width:2.25rem;height:2.25rem;border-radius:.5rem;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.wclose:hover{background:var(--card-sub);color:var(--text)}
+.wlogo{width:5rem;height:5rem;border-radius:1rem;object-fit:cover;margin:0 auto;border:1px solid var(--border)}
+.wtitle{margin-top:1rem;font-size:1.35rem;font-weight:700;letter-spacing:-.025em}
+.wlinks{margin-top:1.5rem;display:flex;flex-direction:column;gap:.625rem}
+@media(min-width:640px){.wlinks{flex-direction:row}}
+.wlinks a{flex:1;min-height:42px;font-size:.875rem}
+.btn-em-tint{border:1px solid var(--em-border);background:var(--em-bg);color:var(--em-txt)}
+.btn-em-tint:hover{filter:brightness(1.06)}
+.wstart{margin-top:1rem;width:100%;min-height:44px;font-size:.875rem}
+
+.pdf-modal{padding:0}
+@media(min-width:640px){.pdf-modal{padding:1rem}}
+.pdf-box{display:flex;flex-direction:column;width:100%;height:100%;background:var(--card);overflow:hidden}
+@media(min-width:640px){.pdf-box{border-radius:.75rem;border:1px solid var(--border)}}
+.pdf-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1rem;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.pdf-body{position:relative;flex:1;background:var(--card-deep)}
+.pdf-body iframe{width:100%;height:100%;border:0;background:#fff}
+
+.empty-box{border-radius:.75rem;border:1px solid var(--border);background:var(--card);padding:2.5rem 1.5rem;text-align:center}
+.empty-box p{color:var(--muted);font-size:.875rem;margin-top:.35rem}
+.toast{position:fixed;left:50%;bottom:1.25rem;transform:translateX(-50%);z-index:90;background:var(--card);border:1px solid var(--sky);color:var(--text);padding:.6rem 1rem;border-radius:.65rem;font-size:.82rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.4);display:none}
+.toast.show{display:block}
+.footer{border-top:1px solid var(--border);padding:1.5rem 0;margin-top:auto}
+.footer-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;font-size:.75rem;color:var(--muted)}
+.footer-links{display:flex;align-items:center;gap:1rem}
+.footer-links a:hover{color:var(--text);text-decoration:underline}
+.spin{width:2.25rem;height:2.25rem;border-radius:999px;border:3px solid var(--border);border-top-color:var(--sky);animation:sp 1s linear infinite;margin:0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="navbar">
+    <div class="container navbar-in">
+      <div class="nav-brand" id="navBrand">
+        <img src="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg" alt="VEER">
+        <span>VEER</span>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-link" id="navAllBatches">All Batches</button>
+        <a class="nav-link" href="https://t.me/veer_free_batch" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a class="nav-link" href="https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle Dark/Light Theme"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="container" id="app">
+      <div class="empty-box"><div class="spin"></div><p>Loading VEER...</p></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-in">
+      <span>VEER</span>
+      <div class="footer-links">
+        <a href="https://t.me/veer_free_batch" target="_blank" rel="noopener noreferrer">Telegram Channel</a>
+        <a href="https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Startup Welcome Modal -->
+<div class="modal" id="welcomeModal">
+  <div class="wmodal">
+    <button class="wclose" id="welcomeClose" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <img class="wlogo" src="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg" alt="VEER">
+    <h2 class="wtitle font-display">VEER</h2>
+    <div class="wlinks">
+      <a class="btn btn-sky" href="https://t.me/veer_free_batch" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+        <span>Join Telegram</span>
+      </a>
+      <a class="btn btn-em-tint" href="https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+        <span>Join WhatsApp</span>
+      </a>
+    </div>
+    <button class="btn btn-pri wstart" id="welcomeStart">Start Learning</button>
+  </div>
+</div>
+
+<!-- Fullscreen PDF Modal -->
+<div class="modal pdf-modal" id="pdfModal">
+  <div class="pdf-box">
+    <div class="pdf-head">
+      <div style="display:flex;align-items:center;gap:.6rem;min-width:0;flex:1">
+        <svg width="20" height="20" style="color:var(--sky);flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        <h2 id="pdfModalTitle" class="font-display" style="font-size:.95rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PDF Viewer</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+        <button class="btn btn-pri" style="min-height:36px" id="btnPdfWeb">Web View</button>
+        <button class="btn btn-out" style="min-height:36px" id="btnPdfGview">Google Viewer</button>
+        <a class="btn btn-tg" style="min-height:36px" id="pdfDlBtn" href="#" target="_blank" rel="noopener noreferrer">Download PDF</a>
+        <a class="btn btn-out" style="min-height:36px" id="pdfTabBtn" href="#" target="_blank" rel="noopener noreferrer">New Tab</a>
+        <button class="icon-btn" id="pdfCloseBtn" aria-label="Close PDF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="pdf-body" id="pdfModalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LOGO = "https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg";
+const TG = "https://t.me/veer_free_batch";
+const WA = "https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R";
+const BATCH_INDEX = [{"id":"user-gateway-classes-cse-3rd-sem","title":"Gateway Classes CSE 3rd sem","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":31,"pdfs":29,"chunk":"chunk_1.json"},{"id":"user-code-with-harry","title":"Code With Harry","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":187,"pdfs":19,"chunk":"chunk_1.json"},{"id":"user-generative-ai-chatgpt-copilot-ai-agents-masterclass","title":"Generative AI, ChatGPT, Copilot & AI Agents Masterclass","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":181,"pdfs":9,"chunk":"chunk_1.json"},{"id":"user-ai-coder-complete-claude-code-coding-agent","title":"AI Coder: Complete Claude Code & Coding Agent","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":115,"pdfs":119,"chunk":"chunk_1.json"},{"id":"user-davinci-resolve-mastery-the-complete-video-editing-bootcamp","title":"DaVinci Resolve Mastery The Complete Video Editing Bootcamp","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":254,"pdfs":30,"chunk":"chunk_1.json"},{"id":"user-openclaw-run-powerful-autonomous-ai-agents-securely-2026","title":"OpenClaw Run Powerful & Autonomous AI Agents Securely 2026","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":40,"pdfs":5,"chunk":"chunk_1.json"},{"id":"user-hacking-courses","title":"Hacking Courses","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":139,"pdfs":3,"chunk":"chunk_1.json"},{"id":"user-rahul-malodia-all-courses","title":"Rahul Malodia all Courses","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":64,"pdfs":7,"chunk":"chunk_1.json"},{"id":"user-1st-year-new-batche-2026","title":"1st year new batche 2026","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":47,"pdfs":60,"chunk":"chunk_1.json"},{"id":"user-data-analysis","title":"Data Analysis","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":199,"pdfs":144,"chunk":"chunk_1.json"},{"id":"user-ai-engineering-accelerator-program","title":"AI Engineering Accelerator Program","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":29,"pdfs":34,"chunk":"chunk_1.json"},{"id":"user-guardeer-trading-course","title":"GUARDEER Trading Course","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":15,"pdfs":0,"chunk":"chunk_1.json"},{"id":"user-tarun-speaks-editing-course","title":"Tarun Speaks Editing course","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":61,"pdfs":17,"chunk":"chunk_1.json"},{"id":"user-master-blogging-seo-like-a-pro","title":"Master Blogging & SEO Like a Pro!!","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":41,"pdfs":0,"chunk":"chunk_1.json"},{"id":"user-chaicode-genai-2026","title":"ChaiCode GenAI 2026","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":23,"pdfs":0,"chunk":"chunk_1.json"},{"id":"user-generative-ai-wizard-course","title":"Generative Ai Wizard Course","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":100,"pdfs":198,"chunk":"chunk_1.json"},{"id":"user-c-programming-bootcamp-the-complete-c-language-course","title":"C Programming Bootcamp The Complete C Language Course","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":64,"pdfs":0,"chunk":"chunk_1.json"},{"id":"user-web-dev-simplified","title":"Web Dev Simplified","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":290,"pdfs":2,"chunk":"chunk_1.json"},{"id":"adca-advance-diploma-in-computer-application","title":"ADVANCE DIPLOMA IN COMPUTER APPLICATION","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":957,"pdfs":0,"chunk":"chunk_1.json"},{"id":"allen-data-allen-batch","title":"Allen Batch","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":5104,"pdfs":0,"chunk":"chunk_1.json"},{"id":"apnikaksha-apni-kaksha","title":"Apni Kaksha","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":4358,"pdfs":9474,"chunk":"chunk_1.json"},{"id":"campus-campus","title":"CAMPUS X DSMP 2.0","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":398,"pdfs":68,"chunk":"chunk_1.json"},{"id":"chaicode-chai-code","title":"CHAI CODE","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":50,"pdfs":0,"chunk":"chunk_1.json"},{"id":"codewithharry-code-with-harry","title":"CODE WITH HARRY","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":239,"pdfs":67,"chunk":"chunk_1.json"},{"id":"dataClass110-development-operations","title":"Development Operations","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":22,"pdfs":37,"chunk":"chunk_1.json"},{"id":"drop-vivek-bindra-courses","title":"Vivek Bindra Courses","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":10,"pdfs":0,"chunk":"chunk_1.json"},{"id":"earners-earners","title":"EARNERS","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":49,"pdfs":21,"chunk":"chunk_1.json"},{"id":"harkirat-harkirat-cohort","title":"HARKIRAT COHORT","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":250,"pdfs":46,"chunk":"chunk_1.json"},{"id":"hhld-aws-nodejs-masterclass","title":"AWS & NodeJS Masterclass","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":22,"pdfs":0,"chunk":"chunk_1.json"},{"id":"ineuron-ineuron-data-analytics","title":"INEURON DATA ANALYTICS","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":181,"pdfs":16,"chunk":"chunk_1.json"},{"id":"jasonfedin-c-for-beginners","title":"C FOR BEGINNERS","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":87,"pdfs":191,"chunk":"chunk_1.json"},{"id":"jrf-jrf","title":"JRF","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":365,"pdfs":346,"chunk":"chunk_1.json"},{"id":"love-supreme-course","title":"SUPREME COURSE","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":212,"pdfs":0,"chunk":"chunk_1.json"},{"id":"modeling-financial-modeling-fundamentals","title":"Financial Modeling Fundamentals","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":60,"pdfs":70,"chunk":"chunk_1.json"},{"id":"otherbatch-gateway-1st-year","title":"GATEWAY 1ST YEAR","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":527,"pdfs":709,"chunk":"chunk_1.json"},{"id":"photographics-photograpics","title":"PHOTOGRAPICS","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":158,"pdfs":1,"chunk":"chunk_1.json"},{"id":"poh-professor-of-how-3d","title":"PROFESSOR OF HOW 3D","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":15,"pdfs":0,"chunk":"chunk_1.json"},{"id":"pwskill-full-stack-web-development-1-0","title":"Full Stack Web Development 1.0","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":200,"pdfs":0,"chunk":"chunk_1.json"},{"id":"shreyansh-web-dev-cohort","title":"WEB DEV COHORT","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":570,"pdfs":2,"chunk":"chunk_1.json"},{"id":"trading-trading","title":"TRADING","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":115,"pdfs":0,"chunk":"chunk_1.json"},{"id":"udemy-udemy","title":"UDEMY","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":821,"pdfs":41,"chunk":"chunk_1.json"},{"id":"wedding-wedding-mastery-bundle-course","title":"Wedding Mastery Bundle Course","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":223,"pdfs":0,"chunk":"chunk_1.json"}];
+const BATCH_META = new Map(BATCH_INDEX.map(b => [b.id, b]));
+
+const KEYS = {
+  STATE: 'veer_ui_state_v1',
+  SAVED: 'veer_saved_batches_v1',
+  THEME: 'veer_theme_v1',
+  POS: 'veer_watch_positions_v1',
+  DONE: 'veer_completed_lessons_v1',
+  SPEED: 'veer_playback_speed_v1'
+};
+
+const ICO = {
+  send: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>',
+  wa: '<svg width="16" height="16" style="color:var(--em-icon)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>',
+  arrowR: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+  arrowL: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',
+  bm: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
+  bmOk: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/><path d="m9 10 2 2 4-4"/></svg>',
+  folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+  chevR: '<svg class="fchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+  play: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>',
+  split: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 19H5c-1 0-2-1-2-2V7c0-1 1-2 2-2h3"/><path d="M16 5h3c1 0 2 1 2 2v10c0 1-1 2-2 2h-3"/><line x1="12" x2="12" y1="4" y2="20"/></svg>',
+  doc: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',
+  ext: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+  dl: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>',
+  refresh: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+  sun: '<svg width="16" height="16" style="color:#fbbf24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+  moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>'
+};
+
+const batchCache = new Map();
+const chunkInflight = new Map();
+let currentBatch = null;
+let currentTree = null;
+let activeLesson = null;
+let splitPdfNote = null;
+let modalPdf = { url:'', mode:'web', id:'', title:'' };
+let historyDepth = 0;
+
+let savedIds = new Set(JSON.parse(localStorage.getItem(KEYS.SAVED) || '[]'));
+let watchPos = JSON.parse(localStorage.getItem(KEYS.POS) || '{}');
+let doneSet = new Set(JSON.parse(localStorage.getItem(KEYS.DONE) || '[]'));
+
+let state = {
+  view: 'home',
+  batchId: '',
+  folderIds: [],
+  tab: 'topics',
+  homeSearch: '',
+  homeFilter: 'all',
+  homeSort: 'default',
+  batchSearch: '',
+  showCount: 60,
+  speed: parseFloat(localStorage.getItem(KEYS.SPEED) || '1'),
+  scrollY: 0,
+  lessonId: '',
+  split: false,
+  pdfId: ''
+};
+
+function esc(s){
+  return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+function updateThemeIcon(){
+  const isDark = document.documentElement.classList.contains('dark');
+  document.getElementById('themeBtn').innerHTML = isDark ? ICO.sun : ICO.moon;
+}
+function toggleTheme(){
+  const nextDark = !document.documentElement.classList.contains('dark');
+  document.documentElement.classList.toggle('dark', nextDark);
+  try { localStorage.setItem(KEYS.THEME, nextDark ? 'dark' : 'light'); } catch(_) {}
+  updateThemeIcon();
+}
+
+function saveState(){
+  try {
+    state.scrollY = window.scrollY || 0;
+    localStorage.setItem(KEYS.STATE, JSON.stringify({
+      view: state.view, batchId: state.batchId, folderIds: state.folderIds,
+      tab: state.tab, homeSearch: state.homeSearch, homeFilter: state.homeFilter,
+      homeSort: state.homeSort, scrollY: state.scrollY
+    }));
+  } catch(_) {}
+}
+let scTimer = null;
+window.addEventListener('scroll', () => { clearTimeout(scTimer); scTimer = setTimeout(saveState, 160); }, {passive:true});
+
+function closeWelcome(){
+  document.getElementById('welcomeModal').classList.remove('open');
+  try { sessionStorage.setItem('veer_welcome_done', '1'); } catch(_) {}
+}
+
+// ─── Exact 1-Step History Management ───
+function buildHash(s){
+  if (s.view !== 'batch' || !s.batchId) return '#home';
+  let h = '#batch/' + encodeURIComponent(s.batchId);
+  if (s.folderIds && s.folderIds.length) h += '/f/' + s.folderIds.map(encodeURIComponent).join('/');
+  if (s.lessonId) h += '~play/' + encodeURIComponent(s.lessonId);
+  if (s.pdfId) h += '~pdf/' + encodeURIComponent(s.pdfId);
+  return h;
+}
+function snapState(){
+  return {
+    view: state.view, batchId: state.batchId, folderIds: [...state.folderIds],
+    tab: state.tab, lessonId: state.lessonId || '', split: Boolean(state.split), pdfId: state.pdfId || ''
+  };
+}
+function pushStep(patch){
+  Object.assign(state, patch);
+  const snap = snapState();
+  historyDepth++;
+  history.pushState(snap, '', buildHash(snap));
+  saveState();
+}
+
+function uiBack(){
+  if (historyDepth > 0) { history.back(); return; }
+  if (state.pdfId) { closePdfDom(); state.pdfId = ''; return; }
+  if (state.lessonId) { state.lessonId = ''; state.split = false; activeLesson = null; splitPdfNote = null; renderBatch(); return; }
+  if (state.view === 'batch' && state.folderIds.length > 0) {
+    state.folderIds.pop(); saveState(); renderBatch(); return;
+  }
+  if (state.view === 'batch') navHome();
+}
+
+window.addEventListener('popstate', async (ev) => {
+  if (historyDepth > 0) historyDepth--;
+  const s = ev.state;
+  if (!s || s.view === 'home') {
+    closePdfDom(); activeLesson = null; splitPdfNote = null;
+    state.view = 'home'; state.batchId = ''; state.folderIds = []; state.lessonId = ''; state.pdfId = ''; state.split = false;
+    saveState(); renderHome();
+    return;
+  }
+  if (!s.pdfId) closePdfDom();
+  const sameBatch = currentBatch && currentBatch.id === s.batchId;
+  state.view = 'batch';
+  state.batchId = s.batchId || '';
+  state.folderIds = Array.isArray(s.folderIds) ? [...s.folderIds] : [];
+  if (s.tab) state.tab = s.tab;
+  state.lessonId = s.lessonId || '';
+  state.split = Boolean(s.split);
+  state.pdfId = s.pdfId || '';
+  saveState();
+
+  if (!sameBatch && state.batchId) await loadBatchData(state.batchId);
+  activeLesson = state.lessonId ? findLesson(state.lessonId) : null;
+  splitPdfNote = (activeLesson && state.split && activeLesson.notes && activeLesson.notes.length) ? activeLesson.notes[0] : null;
+  renderBatch();
+  if (activeLesson) {
+    await loadActiveVideo(false);
+    if (splitPdfNote) await loadSplitPdf();
+  }
+  if (state.pdfId) await openPdfDom(state.pdfId);
+});
+
+function navHome(){
+  closePdfDom(); activeLesson = null; splitPdfNote = null;
+  if (state.view !== 'home') pushStep({ view:'home', batchId:'', folderIds:[], lessonId:'', split:false, pdfId:'' });
+  renderHome();
+  window.scrollTo(0, 0);
+}
+
+// ─── Flat <=10MB Chunk Loader (RAM Cached + Inflight Dedup) ───
+async function loadBatchData(bid){
+  if (batchCache.has(bid)) {
+    currentBatch = batchCache.get(bid);
+    currentTree = buildFolderTree(currentBatch);
+    return true;
+  }
+  const meta = BATCH_META.get(bid);
+  if (!meta || !meta.chunk) return false;
+  const cname = meta.chunk;
+  document.getElementById('app').innerHTML = `<div class="empty-box"><div class="spin"></div><p>Loading ${esc(meta.title)}...</p></div>`;
+  try {
+    let p = chunkInflight.get(cname);
+    if (!p) {
+      p = fetch(cname).then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(obj => {
+        for (const [k, v] of Object.entries(obj)) batchCache.set(k, v);
+        chunkInflight.delete(cname);
+        return true;
+      }).catch(err => { chunkInflight.delete(cname); throw err; });
+      chunkInflight.set(cname, p);
+    }
+    await p;
+    if (!batchCache.has(bid)) return false;
+    currentBatch = batchCache.get(bid);
+    currentTree = buildFolderTree(currentBatch);
+    return true;
+  } catch (e) {
+    toast('Failed to load ' + cname);
+    return false;
+  }
+}
+
+// ─── Exact Original Folder Tree Builder (matches original De(e)) ───
+function buildFolderTree(batch){
+  if (batch.folderTree && batch.folderTree.length > 0) {
+    const map = new Map();
+    const mapNode = r => {
+      const n = { id:String(r.id), title:r.title||'Folder', thumb:r.thumb||LOGO, children:(r.children||[]).map(mapNode), directLessons:[], directNotes:[], totalLectures:0, totalPdfs:0 };
+      map.set(n.id, n);
+      return n;
+    };
+    const roots = batch.folderTree.map(mapNode);
+    const rootDirectLessons = [], rootDirectNotes = [];
+    for (const l of (batch.lessons || [])) {
+      const fp = (l.folderPath || []).map(String);
+      const key = fp.length ? fp[fp.length - 1] : String(l.unitId || '');
+      let target = key ? map.get(key) : null;
+      if (!target) { const rev = [...fp].reverse().find(x => map.has(x)); if (rev) target = map.get(rev); }
+      if (target) target.directLessons.push(l); else rootDirectLessons.push(l);
+    }
+    for (const p of (batch.allPdfs || [])) {
+      if (p.lessonId) continue;
+      const fp = (p.folderPath || []).map(String);
+      const key = fp.length ? fp[fp.length - 1] : String(p.unitId || '');
+      let target = key ? map.get(key) : null;
+      if (!target) { const rev = [...fp].reverse().find(x => map.has(x)); if (rev) target = map.get(rev); }
+      if (target) target.directNotes.push(p); else rootDirectNotes.push(p);
+    }
+    const tally = node => {
+      let lec = node.directLessons.length;
+      let pdf = node.directNotes.length + node.directLessons.reduce((a,x)=>a+(x.notes||[]).length,0);
+      for (const c of node.children) { const r = tally(c); lec += r.lec; pdf += r.pdf; }
+      node.totalLectures = lec; node.totalPdfs = pdf;
+      return {lec, pdf};
+    };
+    roots.forEach(tally);
+    return { roots, rootDirectLessons, rootDirectNotes };
+  }
+
+  const chapMap = new Map();
+  for (const l of (batch.lessons || [])) {
+    const c = l.chapter || 'General';
+    if (!chapMap.has(c)) chapMap.set(c, []);
+    chapMap.get(c).push(l);
+  }
+  const pdfChapMap = new Map();
+  for (const p of (batch.allPdfs || [])) {
+    if (p.lessonId) continue;
+    const c = p.chapter || 'General';
+    if (!pdfChapMap.has(c)) pdfChapMap.set(c, []);
+    pdfChapMap.get(c).push(p);
+  }
+  const scMap = new Map((batch.subjectChapters || []).map(x => [x.subject, x.chapters || []]));
+  const roots = [];
+  for (const [subj, les] of chapMap.entries()) {
+    const notes = pdfChapMap.get(subj) || [];
+    if (les.some(x => x.unit || x.unitId)) {
+      const uMap = new Map();
+      for (const ch of (scMap.get(subj) || [])) {
+        uMap.set(String(ch.id), { id:String(ch.id), title:ch.title, thumb:LOGO, children:[], directLessons:[], directNotes:[], totalLectures:0, totalPdfs:0 });
+      }
+      for (const l of les) {
+        const uid = String(l.unitId || l.unit || 'Other Chapters');
+        const ut = l.unit || 'Other Chapters';
+        if (!uMap.has(uid)) uMap.set(uid, { id:uid, title:ut, thumb:LOGO, children:[], directLessons:[], directNotes:[], totalLectures:0, totalPdfs:0 });
+        uMap.get(uid).directLessons.push(l);
+      }
+      const looseNotes = [];
+      for (const n of notes) {
+        const uid = String(n.unitId || n.unit || '');
+        if (uid && uMap.has(uid)) uMap.get(uid).directNotes.push(n);
+        else looseNotes.push(n);
+      }
+      const kids = [...uMap.values()].filter(x => x.directLessons.length || x.directNotes.length);
+      for (const k of kids) {
+        k.totalLectures = k.directLessons.length;
+        k.totalPdfs = k.directNotes.length + k.directLessons.reduce((a,x)=>a+(x.notes||[]).length,0);
+      }
+      roots.push({
+        id:'subj-'+subj, title:subj, thumb:LOGO, children:kids,
+        directLessons:[], directNotes:looseNotes,
+        totalLectures:kids.reduce((a,x)=>a+x.totalLectures,0),
+        totalPdfs:looseNotes.length + kids.reduce((a,x)=>a+x.totalPdfs,0)
+      });
+    } else {
+      roots.push({
+        id:'subj-'+subj, title:subj, thumb:LOGO, children:[],
+        directLessons:les, directNotes:notes,
+        totalLectures:les.length,
+        totalPdfs:notes.length + les.reduce((a,x)=>a+(x.notes||[]).length,0)
+      });
+    }
+  }
+  if (roots.length === 1 && /^home$/i.test(roots[0].title.trim()) && roots[0].children.length) {
+    return { roots: roots[0].children, rootDirectLessons: roots[0].directLessons, rootDirectNotes: roots[0].directNotes };
+  }
+  return { roots, rootDirectLessons:[], rootDirectNotes:[] };
+}
+
+function resolveTrail(tree, ids){
+  const trail = [];
+  let list = tree.roots;
+  for (const id of ids) {
+    const f = list.find(x => x.id === id);
+    if (!f) break;
+    trail.push(f);
+    list = f.children;
+  }
+  return trail;
+}
+
+function findLesson(lid){ return (currentBatch?.lessons || []).find(x => String(x.id) === String(lid)); }
+function findPdf(pid){
+  const p = (currentBatch?.allPdfs || []).find(x => String(x.id) === String(pid));
+  if (p) return p;
+  for (const l of (currentBatch?.lessons || [])) {
+    const n = (l.notes || []).find(x => String(x.id) === String(pid));
+    if (n) return n;
+  }
+  return null;
+}
+
+// ─── Render Home (Exact 340054.jpg UI) ───
+function renderHome(){
+  const q = state.homeSearch.trim().toLowerCase();
+  let list = BATCH_INDEX.filter(b => {
+    if (state.homeFilter === 'saved' && !savedIds.has(b.id)) return false;
+    return !q || b.title.toLowerCase().includes(q) || b.id.toLowerCase().includes(q);
+  });
+  if (state.homeSort === 'title-asc') list.sort((a,b) => a.title.localeCompare(b.title));
+  else if (state.homeSort === 'lectures-desc') list.sort((a,b) => b.total - a.total);
+  else if (state.homeSort === 'saved-first') list.sort((a,b) => {
+    const d = (savedIds.has(b.id)?1:0) - (savedIds.has(a.id)?1:0);
+    return d !== 0 ? d : a.title.localeCompare(b.title);
+  });
+
+  const cards = list.map(b => {
+    const sv = savedIds.has(b.id);
+    return `
+      <article class="bcard">
+        <div class="bthumb" data-act="open-batch" data-id="${esc(b.id)}">
+          <img src="${esc(b.thumb || LOGO)}" alt="${esc(b.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.src=LOGO">
+        </div>
+        <div class="bbody">
+          <div>
+            <h2 class="btitle" data-act="open-batch" data-id="${esc(b.id)}">${esc(b.title)}</h2>
+            <div class="bmeta">
+              <span class="font-mono">${b.total} lectures</span>
+              ${sv ? '<span>·</span><span class="saved-lbl">Saved</span>' : ''}
+            </div>
+          </div>
+          <div class="bacts">
+            <button class="btn btn-pri" data-act="open-batch" data-id="${esc(b.id)}"><span>Open Batch</span>${ICO.arrowR}</button>
+            <button class="btn btn-sq ${sv?'btn-sky':'btn-out'}" data-act="save-batch" data-id="${esc(b.id)}" aria-label="Save batch" title="${sv?'Saved':'Save batch'}">${sv?ICO.bmOk:ICO.bm}</button>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+
+  document.getElementById('app').innerHTML = `
+    <section class="card hero">
+      <div class="hero-in">
+        <div>
+          <h1 class="font-display">VEER</h1>
+          <p>Browse structured study batches, explore chapter-wise lectures and PDF notes, watch with speed and quality controls, and bookmark your active batches locally.</p>
+        </div>
+        <div class="hero-btns">
+          <a class="btn btn-lg btn-tg" href="${TG}" target="_blank" rel="noopener noreferrer">${ICO.send}<span>Join Telegram</span></a>
+          <a class="btn btn-lg btn-wa" href="${WA}" target="_blank" rel="noopener noreferrer">${ICO.wa}<span>Join WhatsApp</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="filter-row">
+      <div class="search-wrap">
+        ${ICO.search}
+        <input class="search-input" id="homeSearchInput" type="search" value="${esc(state.homeSearch)}" placeholder="Search batches or topics...">
+      </div>
+      <div class="filter-right">
+        <div class="seg">
+          <button class="${state.homeFilter==='all'?'active':''}" data-act="home-filter" data-val="all">All Batches (${BATCH_INDEX.length})</button>
+          <button class="${state.homeFilter==='saved'?'active':''}" data-act="home-filter" data-val="saved">Saved (${savedIds.size})</button>
+        </div>
+        <select class="sort-sel" id="homeSortSelect">
+          <option value="default" ${state.homeSort==='default'?'selected':''}>Sort: Featured</option>
+          <option value="title-asc" ${state.homeSort==='title-asc'?'selected':''}>Sort: Title A–Z</option>
+          <option value="lectures-desc" ${state.homeSort==='lectures-desc'?'selected':''}>Sort: Most Lectures</option>
+          <option value="saved-first" ${state.homeSort==='saved-first'?'selected':''}>Sort: Saved First</option>
+        </select>
+      </div>
+    </section>
+
+    ${list.length ? `<div class="batch-grid">${cards}</div>` : `
+      <div class="empty-box" style="margin-top:2rem">
+        <h3 class="font-display" style="font-size:1rem;font-weight:600">${state.homeFilter==='saved'?'No saved batches yet':'No matching batches found'}</h3>
+        <p>${state.homeFilter==='saved'?'Click the bookmark button on any batch card to save it here for quick access.':'Try clearing your search query or switching back to All Batches.'}</p>
+      </div>`}
+  `;
+}
+
+// ─── Render Batch View (Exact 340055.jpg UI) ───
+function renderBatch(){
+  if (!currentBatch || !currentTree) return;
+  const b = currentBatch;
+  const bid = b.id;
+  const sv = savedIds.has(bid);
+  const trail = resolveTrail(currentTree, state.folderIds);
+  const curNode = trail.length ? trail[trail.length - 1] : null;
+  const q = state.batchSearch.trim().toLowerCase();
+
+  let folders = curNode ? curNode.children : currentTree.roots;
+  let directLessons = curNode ? curNode.directLessons : currentTree.rootDirectLessons;
+  let directNotes = curNode ? curNode.directNotes : currentTree.rootDirectNotes;
+  if (q) {
+    folders = folders.filter(x => x.title.toLowerCase().includes(q));
+    directLessons = directLessons.filter(x => x.title.toLowerCase().includes(q) || (x.chapter||'').toLowerCase().includes(q) || (x.unit||'').toLowerCase().includes(q));
+    directNotes = directNotes.filter(x => x.title.toLowerCase().includes(q));
+  }
+
+  let allLessons = b.lessons || [];
+  let allPdfs = b.allPdfs || [];
+  if (q) {
+    allLessons = allLessons.filter(x => x.title.toLowerCase().includes(q) || (x.chapter||'').toLowerCase().includes(q) || (x.unit||'').toLowerCase().includes(q) || (x.subchapter||'').toLowerCase().includes(q));
+    allPdfs = allPdfs.filter(x => x.title.toLowerCase().includes(q) || (x.chapter||'').toLowerCase().includes(q) || (x.unit||'').toLowerCase().includes(q) || (x.lessonTitle||'').toLowerCase().includes(q));
+  }
+
+  const lessonRow = l => {
+    const notes = l.notes || [];
+    const sub = [l.chapter, l.unit, l.subchapter].filter(Boolean).join(' · ');
+    const playing = activeLesson && String(activeLesson.id) === String(l.id);
+    const done = doneSet.has(bid + ':' + l.id);
+    return `
+      <article class="lcard ${playing?'is-playing':''}">
+        <div class="lleft" data-act="watch" data-id="${esc(l.id)}" data-split="0">
+          <div class="lthumb"><img src="${esc(l.thumb || b.thumb || LOGO)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.src=LOGO"></div>
+          <div style="min-width:0;flex:1">
+            <h3 class="ltitle">${esc(l.title)}</h3>
+            <div class="lmeta">
+              ${sub ? `<span>${esc(sub)}</span>` : ''}
+              ${notes.length ? `${sub?'<span>·</span>':''}<span style="color:var(--sky);font-weight:500">${notes.length} PDF${notes.length>1?'s':''} attached</span>` : ''}
+              ${done ? '<span>·</span><span class="done-badge">✓ Watched</span>' : ''}
+            </div>
+          </div>
+        </div>
+        <div class="lacts">
+          <button class="btn btn-pri" data-act="watch" data-id="${esc(l.id)}" data-split="0">${ICO.play}<span>Watch</span></button>
+          ${notes.length ? `<button class="btn btn-sky" data-act="watch" data-id="${esc(l.id)}" data-split="1">${ICO.split}<span>Watch + PDF</span></button>` : ''}
+        </div>
+      </article>`;
+  };
+
+  const pdfRow = p => {
+    const sub = [p.chapter, p.unit, p.lessonTitle].filter(Boolean).join(' · ');
+    const dlHref = `/api/dl?batchId=${encodeURIComponent(bid)}&kind=p&id=${encodeURIComponent(p.id)}&title=${encodeURIComponent(p.title)}`;
+    return `
+      <article class="lcard">
+        <div class="lleft" data-act="view-pdf" data-id="${esc(p.id)}">
+          <div class="picon">${ICO.doc}</div>
+          <div style="min-width:0;flex:1">
+            <h3 class="ltitle" style="font-size:.9rem">${esc(p.title)}</h3>
+            ${sub ? `<div class="lmeta"><span>${esc(sub)}</span></div>` : ''}
+          </div>
+        </div>
+        <div class="lacts">
+          <button class="btn btn-pri" data-act="view-pdf" data-id="${esc(p.id)}">${ICO.ext}<span>View PDF</span></button>
+          <a class="btn btn-out" href="${dlHref}" target="_blank" rel="noopener noreferrer">${ICO.dl}<span>Download</span></a>
+        </div>
+      </article>`;
+  };
+
+  let bodyHtml = '';
+  if (state.tab === 'topics') {
+    const crumbsHtml = trail.length ? `
+      <nav class="crumbs">
+        <button data-act="crumb" data-idx="-1">All Topics</button>
+        ${trail.map((f, i) => `<span>›</span><button class="${i===trail.length-1?'cur':''}" data-act="crumb" data-idx="${i}">${esc(f.title)}</button>`).join('')}
+      </nav>` : '';
+    const fHtml = folders.length ? `<div class="fgrid">${folders.map(f => `
+      <button class="fcard" data-act="open-folder" data-id="${esc(f.id)}">
+        <div class="fthumb"><img src="${esc(f.thumb || LOGO)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.src=LOGO"></div>
+        <div class="finfo">
+          <div class="ftitle-row">${ICO.folder}<h3 class="ftitle">${esc(f.title)}</h3></div>
+          <div class="fsub font-mono">
+            <span>${f.totalLectures} lectures</span>
+            ${f.totalPdfs > 0 ? `<span>·</span><span>${f.totalPdfs} PDFs</span>` : ''}
+          </div>
+        </div>
+        ${ICO.chevR}
+      </button>`).join('')}</div>` : '';
+    const lHtml = directLessons.length ? `<h2 class="sec-lbl">Lectures (${directLessons.length})</h2><div class="item-list">${directLessons.map(lessonRow).join('')}</div>` : '';
+    const nHtml = directNotes.length ? `<h2 class="sec-lbl">PDFs &amp; Notes (${directNotes.length})</h2><div class="item-list">${directNotes.map(pdfRow).join('')}</div>` : '';
+    bodyHtml = crumbsHtml + fHtml + lHtml + nHtml + (!folders.length && !directLessons.length && !directNotes.length ? '<div class="empty-box" style="margin-top:1.25rem"><p>No topics or lectures found in this section.</p></div>' : '');
+  } else if (state.tab === 'lectures') {
+    const slice = allLessons.slice(0, state.showCount);
+    bodyHtml = slice.length
+      ? `<div class="item-list">${slice.map(lessonRow).join('')}</div>` + (allLessons.length > state.showCount ? `<div style="text-align:center;margin-top:1rem"><button class="btn btn-out btn-lg" data-act="load-more">Load More Lectures (${allLessons.length - state.showCount} remaining)</button></div>` : '')
+      : '<div class="empty-box" style="margin-top:1.25rem"><p>No lectures matched your search.</p></div>';
+  } else {
+    const slice = allPdfs.slice(0, state.showCount);
+    bodyHtml = slice.length
+      ? `<div class="item-list">${slice.map(pdfRow).join('')}</div>` + (allPdfs.length > state.showCount ? `<div style="text-align:center;margin-top:1rem"><button class="btn btn-out btn-lg" data-act="load-more">Load More PDFs (${allPdfs.length - state.showCount} remaining)</button></div>` : '')
+      : '<div class="empty-box" style="margin-top:1.25rem"><p>No PDFs or study notes available in this batch.</p></div>';
+  }
+
+  document.getElementById('app').innerHTML = `
+    <section class="card bhead">
+      <div class="bhead-top">
+        <div class="bhead-left">
+          <button class="back-sq" data-act="back" aria-label="Back">${ICO.arrowL}</button>
+          <div style="min-width:0">
+            <h1 class="bhead-title font-display">${esc(b.title)}</h1>
+            <div class="bhead-meta font-mono">
+              <span>${(b.lessons||[]).length} lectures</span>
+              <span>·</span>
+              <span>${(b.allPdfs||[]).length} PDFs &amp; notes</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:.5rem;flex-shrink:0">
+          <button class="btn ${sv?'btn-sky':'btn-out'}" data-act="save-batch" data-id="${esc(bid)}">${sv?ICO.bmOk:ICO.bm}<span>${sv?'Saved':'Save Batch'}</span></button>
+          <button class="btn btn-out btn-sq" data-act="refresh-batch" title="Refresh">${ICO.refresh}</button>
+        </div>
+      </div>
+
+      <div class="bhead-bar">
+        <div class="seg">
+          <button class="${state.tab==='topics'?'active':''}" data-act="set-tab" data-tab="topics">Topics &amp; Folders</button>
+          <button class="${state.tab==='lectures'?'active':''}" data-act="set-tab" data-tab="lectures">All Lectures (${(b.lessons||[]).length})</button>
+          <button class="${state.tab==='pdfs'?'active':''}" data-act="set-tab" data-tab="pdfs">All PDFs (${(b.allPdfs||[]).length})</button>
+        </div>
+        <div class="search-wrap bhead-search">
+          ${ICO.search}
+          <input class="search-input" id="batchSearchInput" type="search" value="${esc(state.batchSearch)}" placeholder="${state.tab==='pdfs'?'Search PDFs or notes...':state.tab==='lectures'?'Search all lectures...':'Filter folders or lessons...'}">
+        </div>
+      </div>
+    </section>
+
+    <div id="playerMount"></div>
+    ${bodyHtml}
+  `;
+  if (activeLesson) renderPlayerShell();
+}
+
+// ─── Video Player + Split PDF ───
+function renderPlayerShell(){
+  const mount = document.getElementById('playerMount');
+  if (!mount || !activeLesson) return;
+  const list = currentBatch.lessons || [];
+  const idx = list.findIndex(x => String(x.id) === String(activeLesson.id));
+  const notes = activeLesson.notes || [];
+  const dlHref = `/api/dl?batchId=${encodeURIComponent(currentBatch.id)}&kind=v&id=${encodeURIComponent(activeLesson.id)}&title=${encodeURIComponent(activeLesson.title)}`;
+
+  mount.innerHTML = `
+    <section class="player-wrap">
+      <div class="player-head">
+        <div style="min-width:0;flex:1">
+          <h2 class="font-display" style="font-size:1rem;font-weight:700;line-height:1.3">${esc(activeLesson.title)}</h2>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:.15rem">${esc([activeLesson.chapter, activeLesson.unit].filter(Boolean).join(' · '))}</div>
+        </div>
+        <button class="btn btn-out" data-act="back">✕ Close Player</button>
+      </div>
+      <div class="player-grid ${splitPdfNote?'split':''}">
+        <div class="p-vid-col">
+          <div class="video-box"><video id="videoEl" controls playsinline preload="metadata"></video></div>
+          <div class="player-bar">
+            <div class="player-bar-grp">
+              <button class="btn btn-out" ${idx>0?'':'disabled'} data-act="step-lesson" data-delta="-1">⏮ Prev</button>
+              <button class="btn btn-out" ${idx>=0&&idx<list.length-1?'':'disabled'} data-act="step-lesson" data-delta="1">Next ⏭</button>
+              <button class="btn btn-out" data-act="seek-rel" data-sec="-10">-10s</button>
+              <button class="btn btn-out" data-act="seek-rel" data-sec="10">+10s</button>
+              <select class="sort-sel" id="speedSelect" style="min-height:38px">
+                ${[0.5,0.75,1,1.25,1.5,1.75,2,2.5,3].map(s=>`<option value="${s}" ${state.speed===s?'selected':''}>${s}x</option>`).join('')}
+              </select>
+            </div>
+            <div class="player-bar-grp">
+              ${notes.length ? `<button class="btn btn-sky" data-act="toggle-split">${ICO.split}<span>${splitPdfNote?'Hide PDF':'Split PDF ('+notes.length+')'}</span></button>` : ''}
+              <button class="btn btn-out" data-act="fresh-link">${ICO.refresh}<span>Fresh Link</span></button>
+              <a class="btn btn-pri" href="${dlHref}" target="_blank" rel="noopener noreferrer">${ICO.dl}<span>Download MP4</span></a>
+            </div>
+          </div>
+          <div class="player-status" id="videoStatus">Loading stream...</div>
+        </div>
+        ${splitPdfNote ? `
+        <div class="p-pdf-col">
+          <div class="split-pane">
+            <div class="split-head">
+              <span style="font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(splitPdfNote.title)}</span>
+              <div style="display:flex;gap:.4rem;flex-shrink:0">
+                ${notes.length > 1 ? `<select class="sort-sel" id="splitNoteSel" style="min-height:32px;max-width:130px">${notes.map(n=>`<option value="${esc(n.id)}" ${String(n.id)===String(splitPdfNote.id)?'selected':''}>${esc(n.title)}</option>`).join('')}</select>` : ''}
+                <button class="btn btn-pri" style="min-height:32px;padding:.25rem .65rem" data-act="view-pdf" data-id="${esc(splitPdfNote.id)}">Expand</button>
+              </div>
+            </div>
+            <iframe id="splitPdfFrame" src="about:blank"></iframe>
+          </div>
+        </div>` : ''}
+      </div>
+    </section>
+  `;
+}
+
+async function resolveMediaUrl(batchId, kind, id, permanentUrl, force=false){
+  if (permanentUrl && !permanentUrl.includes('stream.codextrms.in')) {
+    return { ok: true, url: permanentUrl, external: true };
+  }
+  try {
+    const r = await fetch(`/api/resolve?batchId=${encodeURIComponent(batchId)}&kind=${kind}&id=${encodeURIComponent(id)}&force=${force?1:0}`);
+    if (r.ok) {
+      const j = await r.json();
+      if (j && j.ok && j.url) return j;
+    }
+  } catch(_) {}
+  return { ok: false, url: '' };
+}
+
+let retriedVidKey = '';
+async function loadActiveVideo(force=false){
+  const v = document.getElementById('videoEl');
+  const st = document.getElementById('videoStatus');
+  if (!v || !activeLesson) return;
+  const key = currentBatch.id + ':' + activeLesson.id;
+  st.textContent = force ? 'Refreshing signed link...' : 'Connecting HD stream...';
+
+  const res = await resolveMediaUrl(currentBatch.id, 'v', activeLesson.id, activeLesson.url || '', force);
+  if (!res.ok || !res.url) {
+    st.textContent = 'Stream unavailable right now. Tap "Fresh Link" to retry.';
+    return;
+  }
+  v.src = res.url;
+  v.onloadedmetadata = () => {
+    v.playbackRate = state.speed;
+    const t = watchPos[key];
+    if (t && t > 5 && v.duration && t < v.duration - 10) v.currentTime = t;
+  };
+  let lastT = 0;
+  v.ontimeupdate = () => {
+    const now = Date.now();
+    if (now - lastT > 4000 && v.currentTime > 3) {
+      lastT = now;
+      watchPos[key] = Math.floor(v.currentTime);
+      try { localStorage.setItem(KEYS.POS, JSON.stringify(watchPos)); } catch(_) {}
+      if (v.duration && v.currentTime / v.duration > 0.85 && !doneSet.has(key)) {
+        doneSet.add(key);
+        try { localStorage.setItem(KEYS.DONE, JSON.stringify([...doneSet])); } catch(_) {}
+      }
+    }
+  };
+  v.onerror = () => {
+    if (!force && retriedVidKey !== key) {
+      retriedVidKey = key;
+      st.textContent = 'Auto-refreshing signed link...';
+      loadActiveVideo(true);
+    } else {
+      st.textContent = 'Playback failed — tap "Fresh Link" or use Download MP4.';
+    }
+  };
+  v.play().catch(()=>{});
+  st.textContent = 'Playing HD stream via VEER Edge.';
+}
+
+async function loadSplitPdf(){
+  const fr = document.getElementById('splitPdfFrame');
+  if (!fr || !splitPdfNote) return;
+  const res = await resolveMediaUrl(currentBatch.id, 'p', splitPdfNote.id, splitPdfNote.url || '', false);
+  if (res.url) fr.src = res.url;
+}
+
+async function openPdfDom(pid){
+  const p = findPdf(pid);
+  if (!p) return;
+  document.getElementById('pdfModalTitle').textContent = p.title || 'PDF Viewer';
+  document.getElementById('pdfModalBody').innerHTML = '<div style="display:flex;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:.75rem"><div class="spin"></div><p style="font-size:.875rem;color:var(--muted)">Loading document...</p></div>';
+  document.getElementById('pdfModal').classList.add('open');
+
+  const res = await resolveMediaUrl(currentBatch.id, 'p', pid, p.url || '', false);
+  modalPdf = { url: res.url || '', mode:'web', id:String(pid), title:p.title || 'note' };
+  document.getElementById('pdfTabBtn').href = modalPdf.url || '#';
+  document.getElementById('pdfDlBtn').href = `/api/dl?batchId=${encodeURIComponent(currentBatch.id)}&kind=p&id=${encodeURIComponent(pid)}&title=${encodeURIComponent(modalPdf.title)}`;
+  setPdfMode('web');
+}
+
+function setPdfMode(mode){
+  modalPdf.mode = mode;
+  document.getElementById('btnPdfWeb').className = 'btn ' + (mode==='web'?'btn-pri':'btn-out');
+  document.getElementById('btnPdfGview').className = 'btn ' + (mode==='gview'?'btn-pri':'btn-out');
+  document.getElementById('btnPdfWeb').style.minHeight = '36px';
+  document.getElementById('btnPdfGview').style.minHeight = '36px';
+  const body = document.getElementById('pdfModalBody');
+  if (!modalPdf.url) { body.innerHTML = '<div class="empty-box" style="margin:2rem"><p>Could not load PDF link.</p></div>'; return; }
+  const src = mode === 'gview'
+    ? 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(modalPdf.url)
+    : modalPdf.url;
+  body.innerHTML = `<iframe src="${esc(src)}" title="${esc(modalPdf.title)}"></iframe>`;
+}
+
+function closePdfDom(){
+  document.getElementById('pdfModal').classList.remove('open');
+  document.getElementById('pdfModalBody').innerHTML = '';
+}
+
+// ─── Unified Event Delegation (Zero apostrophe/special-char click bugs) ───
+document.getElementById('app').addEventListener('click', async (ev) => {
+  const el = ev.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+  const id = el.dataset.id || '';
+
+  if (act === 'open-batch') {
+    state.batchSearch = ''; state.showCount = 60; activeLesson = null; splitPdfNote = null;
+    pushStep({ view:'batch', batchId:id, folderIds:[], tab:'topics', lessonId:'', split:false, pdfId:'' });
+    if (await loadBatchData(id)) { renderBatch(); window.scrollTo(0, 0); }
+    else navHome();
+  } else if (act === 'save-batch') {
+    ev.stopPropagation();
+    if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+    try { localStorage.setItem(KEYS.SAVED, JSON.stringify([...savedIds])); } catch(_) {}
+    if (state.view === 'home') renderHome(); else renderBatch();
+  } else if (act === 'home-filter') {
+    state.homeFilter = el.dataset.val || 'all';
+    saveState(); renderHome();
+  } else if (act === 'back') {
+    uiBack();
+  } else if (act === 'refresh-batch') {
+    toast('Batch is up to date.');
+    renderBatch();
+  } else if (act === 'set-tab') {
+    state.tab = el.dataset.tab || 'topics'; state.showCount = 60;
+    saveState(); renderBatch();
+  } else if (act === 'open-folder') {
+    state.batchSearch = '';
+    pushStep({ view:'batch', batchId:state.batchId, folderIds:[...state.folderIds, id], tab:'topics', lessonId:'', split:false, pdfId:'' });
+    renderBatch(); window.scrollTo(0, 0);
+  } else if (act === 'crumb') {
+    const idx = parseInt(el.dataset.idx, 10);
+    const nextIds = idx < 0 ? [] : state.folderIds.slice(0, idx + 1);
+    pushStep({ view:'batch', batchId:state.batchId, folderIds:nextIds, tab:'topics', lessonId:'', split:false, pdfId:'' });
+    renderBatch();
+  } else if (act === 'load-more') {
+    state.showCount += 60;
+    renderBatch();
+  } else if (act === 'watch') {
+    const l = findLesson(id);
+    if (!l) return;
+    const wantSplit = el.dataset.split === '1' && l.notes && l.notes.length > 0;
+    activeLesson = l;
+    splitPdfNote = wantSplit ? l.notes[0] : null;
+    pushStep({ view:'batch', batchId:state.batchId, folderIds:[...state.folderIds], tab:state.tab, lessonId:String(l.id), split:wantSplit, pdfId:'' });
+    renderPlayerShell();
+    document.getElementById('playerMount').scrollIntoView({behavior:'smooth', block:'start'});
+    await loadActiveVideo(false);
+    if (splitPdfNote) await loadSplitPdf();
+  } else if (act === 'step-lesson') {
+    const delta = parseInt(el.dataset.delta, 10) || 0;
+    const list = currentBatch?.lessons || [];
+    const idx = list.findIndex(x => String(x.id) === String(activeLesson?.id));
+    const nxt = list[idx + delta];
+    if (!nxt) return;
+    activeLesson = nxt;
+    const wantSplit = Boolean(splitPdfNote && nxt.notes && nxt.notes.length);
+    splitPdfNote = wantSplit ? nxt.notes[0] : null;
+    state.lessonId = String(nxt.id); state.split = wantSplit;
+    history.replaceState(snapState(), '', buildHash(state));
+    renderPlayerShell();
+    await loadActiveVideo(false);
+    if (splitPdfNote) await loadSplitPdf();
+  } else if (act === 'seek-rel') {
+    const v = document.getElementById('videoEl');
+    if (v) v.currentTime = Math.max(0, (v.currentTime || 0) + (parseInt(el.dataset.sec, 10) || 0));
+  } else if (act === 'toggle-split') {
+    if (splitPdfNote) { splitPdfNote = null; state.split = false; renderPlayerShell(); await loadActiveVideo(false); }
+    else if (activeLesson?.notes?.length) {
+      splitPdfNote = activeLesson.notes[0]; state.split = true;
+      renderPlayerShell(); await loadActiveVideo(false); await loadSplitPdf();
+    }
+  } else if (act === 'fresh-link') {
+    await loadActiveVideo(true);
+  } else if (act === 'view-pdf') {
+    pushStep({ view:'batch', batchId:state.batchId, folderIds:[...state.folderIds], tab:state.tab, lessonId:state.lessonId, split:state.split, pdfId:String(id) });
+    await openPdfDom(id);
+  }
+});
+
+document.getElementById('app').addEventListener('input', (ev) => {
+  if (ev.target.id === 'homeSearchInput') {
+    state.homeSearch = ev.target.value;
+    saveState();
+    const pos = ev.target.selectionStart;
+    renderHome();
+    const inp = document.getElementById('homeSearchInput');
+    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  } else if (ev.target.id === 'batchSearchInput') {
+    state.batchSearch = ev.target.value; state.showCount = 60;
+    saveState();
+    const pos = ev.target.selectionStart;
+    renderBatch();
+    const inp = document.getElementById('batchSearchInput');
+    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  }
+});
+
+document.getElementById('app').addEventListener('change', async (ev) => {
+  if (ev.target.id === 'homeSortSelect') {
+    state.homeSort = ev.target.value; saveState(); renderHome();
+  } else if (ev.target.id === 'speedSelect') {
+    state.speed = parseFloat(ev.target.value) || 1;
+    try { localStorage.setItem(KEYS.SPEED, String(state.speed)); } catch(_) {}
+    const v = document.getElementById('videoEl');
+    if (v) v.playbackRate = state.speed;
+  } else if (ev.target.id === 'splitNoteSel') {
+    const n = (activeLesson?.notes || []).find(x => String(x.id) === String(ev.target.value));
+    if (n) { splitPdfNote = n; await loadSplitPdf(); }
+  }
+});
+
+// Global UI buttons
+document.getElementById('navBrand').addEventListener('click', navHome);
+document.getElementById('navAllBatches').addEventListener('click', navHome);
+document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+document.getElementById('welcomeClose').addEventListener('click', closeWelcome);
+document.getElementById('welcomeStart').addEventListener('click', closeWelcome);
+document.getElementById('welcomeModal').addEventListener('click', e => { if (e.target.id === 'welcomeModal') closeWelcome(); });
+document.getElementById('pdfCloseBtn').addEventListener('click', uiBack);
+document.getElementById('pdfModal').addEventListener('click', e => { if (e.target.id === 'pdfModal') uiBack(); });
+document.getElementById('btnPdfWeb').addEventListener('click', () => setPdfMode('web'));
+document.getElementById('btnPdfGview').addEventListener('click', () => setPdfMode('gview'));
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && state.pdfId) uiBack(); });
+
+// ─── Boot & Exact State Restore ───
+function parseHash(){
+  const h = location.hash || '';
+  if (!h.startsWith('#batch/')) return null;
+  const base = h.split('~')[0];
+  const parts = base.slice(7).split('/f/');
+  const batchId = decodeURIComponent(parts[0] || '');
+  const folderIds = parts[1] ? parts[1].split('/').filter(Boolean).map(decodeURIComponent) : [];
+  return { view:'batch', batchId, folderIds };
+}
+
+async function init(){
+  updateThemeIcon();
+  if (!sessionStorage.getItem('veer_welcome_done')) {
+    document.getElementById('welcomeModal').classList.add('open');
+  }
+  const fromHash = parseHash();
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEYS.STATE) || 'null'); } catch(_) {}
+
+  if (fromHash && fromHash.batchId) {
+    state.view = 'batch'; state.batchId = fromHash.batchId; state.folderIds = fromHash.folderIds;
+  } else if (saved && saved.view === 'batch' && saved.batchId) {
+    Object.assign(state, saved);
+  } else if (saved) {
+    Object.assign(state, saved); state.view = 'home';
+  }
+
+  history.replaceState(snapState(), '', buildHash(state));
+
+  if (state.view === 'batch' && state.batchId) {
+    if (await loadBatchData(state.batchId)) {
+      renderBatch();
+      if (state.scrollY) setTimeout(() => window.scrollTo(0, state.scrollY), 40);
+      return;
+    }
+  }
+  renderHome();
+  if (state.scrollY) setTimeout(() => window.scrollTo(0, state.scrollY), 40);
+}
+
+init();
+</script>
+</body>
+</html>

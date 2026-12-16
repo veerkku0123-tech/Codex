@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
-<title>VEER</title>
-<meta name="description" content="VEER - Structured study batches, chapter-wise HD lectures, split-screen PDF notes, and offline bookmarking.">
+<title>VEER CODEX TERMS</title>
+<meta name="description" content="VEER - Browse all study batches, lecture playlists, topic folders, and downloadable PDF notes in one fast, distraction-free learning workspace.">
 <link rel="icon" type="image/jpeg" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,181 +17,160 @@ try {
 </script>
 <style>
 :root{
-  --bg:#f8fafc;--card:#ffffff;--card-sub:#f1f5f9;--card-deep:#f8fafc;
-  --border:#e2e8f0;--border-h:#cbd5e1;--border-sky:#bae6fd;
-  --text:#0f172a;--text-2:#334155;--muted:#64748b;--muted-2:#94a3b8;
-  --sky:#0284c7;--sky-h:#0369a1;--sky-bg:#f0f9ff;--sky-bg-h:#e0f2fe;--sky-txt:#0369a1;
-  --btn-pri-bg:#0f172a;--btn-pri-txt:#ffffff;--btn-pri-h:#1e293b;
-  --tg-bg:#0284c7;--tg-h:#0369a1;--tg-txt:#ffffff;
-  --em-bg:#ecfdf5;--em-border:#a7f3d0;--em-txt:#047857;--em-icon:#059669;
-  --seg-bg:rgba(226,232,240,.7);--seg-act:#ffffff;--seg-act-txt:#0f172a;
-  --nav-bg:rgba(255,255,255,.95);--rose-bg:#fff1f2;--rose-border:#fecdd3;--rose-txt:#be123c;
+  --bg:#f8fafc;--card:#ffffff;--card-2:#f1f5f9;--input:#ffffff;
+  --border:#e2e8f0;--border-h:#cbd5e1;
+  --text:#0f172a;--text-2:#475569;--muted:#64748b;--muted-2:#94a3b8;
+  --blue:#0284c7;--blue-h:#0369a1;--blue-btn:#0284c7;--blue-btn-h:#0369a1;--blue-btn-txt:#ffffff;
+  --tg-bg:#eff6ff;--tg-border:#bfdbfe;--tg-txt:#1d4ed8;
+  --wa-bg:#ecfdf5;--wa-border:#a7f3d0;--wa-txt:#047857;
+  --seg-bg:#e2e8f0;--nav-bg:rgba(255,255,255,.94);
 }
 html.dark{
-  --bg:#020618;--card:#0f172a;--card-sub:#1e293b;--card-deep:#020618;
-  --border:#1e293b;--border-h:#334155;--border-sky:#075985;
-  --text:#f8fafc;--text-2:#cbd5e1;--muted:#94a3b8;--muted-2:#64748b;
-  --sky:#38bdf8;--sky-h:#7dd3fc;--sky-bg:rgba(8,47,73,.6);--sky-bg-h:rgba(12,74,110,.6);--sky-txt:#7dd3fc;
-  --btn-pri-bg:#0ea5e9;--btn-pri-txt:#020618;--btn-pri-h:#38bdf8;
-  --tg-bg:#0ea5e9;--tg-h:#38bdf8;--tg-txt:#020618;
-  --em-bg:rgba(6,78,59,.4);--em-border:#065f46;--em-txt:#6ee7b7;--em-icon:#34d399;
-  --seg-bg:#1e293b;--seg-act:#020618;--seg-act-txt:#f1f5f9;
-  --nav-bg:rgba(2,6,24,.95);--rose-bg:rgba(77,2,24,.35);--rose-border:rgba(139,8,54,.6);--rose-txt:#fda4af;
+  --bg:#060c1a;--card:#0c1426;--card-2:#121d33;--input:#0e172a;
+  --border:#1b2842;--border-h:#2b3e63;
+  --text:#f8fafc;--text-2:#94a3b8;--muted:#8899b4;--muted-2:#64748b;
+  --blue:#0ea5e9;--blue-h:#38bdf8;--blue-btn:#0284c7;--blue-btn-h:#0ea5e9;--blue-btn-txt:#ffffff;
+  --tg-bg:rgba(14,165,233,.11);--tg-border:rgba(56,189,248,.34);--tg-txt:#7dd3fc;
+  --wa-bg:rgba(16,185,129,.11);--wa-border:rgba(52,211,153,.34);--wa-txt:#6ee7b7;
+  --seg-bg:#101a2f;--nav-bg:rgba(6,12,26,.94);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:var(--text);font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3,h4,.font-display{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;text-wrap:balance}
+h1,h2,h3,h4,.font-display{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif}
 .font-mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:none;background:none}
 img,svg{display:block;max-width:100%}
 
-/* Layout */
 .app-shell{min-height:100vh;display:flex;flex-direction:column}
-.container{width:100%;max-width:80rem;margin:0 auto;padding:0 1rem}
+.container{width:100%;max-width:78rem;margin:0 auto;padding:0 1rem}
 @media(min-width:640px){.container{padding:0 1.5rem}}
 
-/* Sticky Navbar (exact same UI) */
-.navbar{position:sticky;top:0;z-index:40;background:var(--nav-bg);border-bottom:1px solid var(--border);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.navbar-in{height:3.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.nav-brand{display:flex;align-items:center;gap:.65rem;cursor:pointer;min-width:0}
-.nav-brand img{width:2rem;height:2rem;border-radius:.5rem;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
-.nav-brand span{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:1rem;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nav-links{display:flex;align-items:center;gap:.25rem}
-@media(min-width:640px){.nav-links{gap:.5rem}}
-.nav-link{padding:.45rem .65rem;border-radius:.5rem;font-size:.82rem;font-weight:500;color:var(--text-2);transition:color .15s,background .15s;white-space:nowrap}
-.nav-link:hover{color:var(--text);background:var(--card-sub)}
-.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;border-radius:.5rem;border:1px solid var(--border);background:var(--card);color:var(--text-2);transition:.15s;flex-shrink:0}
-.icon-btn:hover{background:var(--card-sub);color:var(--text)}
+/* Sticky Navbar — exact 346683 & 346697 layout (Logo NEVER squishes) */
+.navbar{position:sticky;top:0;z-index:40;background:var(--nav-bg);border-bottom:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.navbar-in{height:3.85rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.nav-brand{display:flex;align-items:center;gap:.75rem;cursor:pointer;min-width:0;flex:1}
+.nav-brand img{width:2.35rem;height:2.35rem;min-width:2.35rem;min-height:2.35rem;border-radius:999px;object-fit:cover;border:1.5px solid var(--border-h);flex-shrink:0}
+.nav-brand span{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:.95rem;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-right{display:flex;align-items:center;gap:1.25rem;flex-shrink:0}
+.nav-desk-links{display:none;align-items:center;gap:1.25rem}
+@media(min-width:640px){.nav-desk-links{display:flex}}
+.nav-link{font-size:.82rem;font-weight:500;color:var(--text-2);transition:color .15s;white-space:nowrap}
+.nav-link:hover{color:var(--text)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:.75rem;border:1px solid var(--border);background:var(--card);color:var(--text);transition:.15s;flex-shrink:0}
+.icon-btn:hover{border-color:var(--border-h);background:var(--card-2)}
 
 main.main-wrap{flex:1;padding:1.5rem 0 3rem}
-@media(min-width:640px){main.main-wrap{padding:2rem 0 3.5rem}}
 
-/* Hero Card */
-.card{border-radius:.75rem;border:1px solid var(--border);background:var(--card)}
-.hero{padding:1.5rem}
-@media(min-width:640px){.hero{padding:2rem}}
-.hero-in{display:flex;flex-direction:column;gap:1.25rem}
-@media(min-width:1024px){.hero-in{flex-direction:row;align-items:center;justify-content:space-between}}
-.hero h1{font-size:1.5rem;font-weight:700;letter-spacing:-.025em;line-height:1.25}
-@media(min-width:640px){.hero h1{font-size:1.875rem}}
-.hero p{margin-top:.5rem;font-size:.875rem;line-height:1.625;color:var(--text-2);max-width:42rem}
-@media(min-width:640px){.hero p{font-size:1rem}}
-.hero-btns{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;flex-shrink:0}
+/* Flat Hero Section — exact 346683 & 346697 look */
+.hero-sec{padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.hero-title{font-size:1.75rem;font-weight:800;letter-spacing:-.02em;line-height:1.18;text-transform:uppercase}
+@media(min-width:640px){.hero-title{font-size:2rem}}
+.hero-sub{margin-top:.75rem;font-size:.93rem;line-height:1.6;color:var(--text-2);max-width:44rem}
+.hero-btns{margin-top:1.25rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;max-width:25rem}
+@media(min-width:640px){.hero-btns{display:flex;flex-wrap:wrap;max-width:none}}
 
-/* Buttons (exact same heights & colors) */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:40px;padding:.5rem .9rem;border-radius:.5rem;font-size:.75rem;font-weight:600;transition:background .15s,border-color .15s,color .15s;white-space:nowrap;flex-shrink:0}
-.btn-lg{min-height:42px;padding:.5rem 1rem;font-size:.875rem}
-.btn-tg{background:var(--tg-bg);color:var(--tg-txt)}
-.btn-tg:hover{background:var(--tg-h)}
-.btn-wa{border:1px solid var(--border-h);background:var(--card);color:var(--text)}
-.btn-wa:hover{background:var(--card-sub)}
-.btn-pri{background:var(--btn-pri-bg);color:var(--btn-pri-txt)}
-.btn-pri:hover{background:var(--btn-pri-h)}
-.btn-sky{border:1px solid var(--border-sky);background:var(--sky-bg);color:var(--sky-txt)}
-.btn-sky:hover{background:var(--sky-bg-h)}
-.btn-out{border:1px solid var(--border);background:var(--card);color:var(--text-2)}
-.btn-out:hover{background:var(--card-sub);color:var(--text)}
-.btn-sq{min-width:40px;padding:0;justify-content:center}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:42px;padding:.55rem 1rem;border-radius:.75rem;font-size:.85rem;font-weight:600;transition:.16s ease;white-space:nowrap;flex-shrink:0}
+.btn-tg-tint{background:var(--tg-bg);border:1px solid var(--tg-border);color:var(--tg-txt)}
+.btn-tg-tint:hover{filter:brightness(1.12)}
+.btn-wa-tint{background:var(--wa-bg);border:1px solid var(--wa-border);color:var(--wa-txt)}
+.btn-wa-tint:hover{filter:brightness(1.12)}
+.btn-blue{background:var(--blue-btn);color:var(--blue-btn-txt)}
+.btn-blue:hover{background:var(--blue-btn-h)}
+.btn-out{background:var(--card);border:1px solid var(--border);color:var(--text)}
+.btn-out:hover{border-color:var(--border-h);background:var(--card-2)}
+.btn-sm{min-height:38px;padding:.45rem .85rem;font-size:.78rem;border-radius:.6rem}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 
-/* Filter Row */
-.filter-row{display:flex;flex-direction:column;gap:.75rem;margin-top:2rem}
-@media(min-width:640px){.filter-row{flex-direction:row;align-items:center;justify-content:space-between}}
-.search-wrap{position:relative;flex:1;max-width:28rem}
-.search-wrap svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:1rem;height:1rem;color:var(--muted-2);pointer-events:none}
-.search-input{width:100%;border-radius:.5rem;border:1px solid var(--border);background:var(--card);padding:.625rem 1rem .625rem 2.5rem;font-size:.875rem;outline:none;transition:border-color .15s}
+/* Search + Filter + Sort Row — exact 346683 & 346697 */
+.filter-bar{margin-top:1.35rem;display:flex;flex-direction:column;gap:.8rem}
+@media(min-width:768px){.filter-bar{flex-direction:row;align-items:center;justify-content:space-between}}
+.search-wrap{position:relative;flex:1;max-width:34rem}
+.search-wrap svg{position:absolute;left:.95rem;top:50%;transform:translateY(-50%);width:1.05rem;height:1.05rem;color:var(--muted-2);pointer-events:none}
+.search-input{width:100%;height:2.85rem;border-radius:.8rem;border:1px solid var(--border);background:var(--input);padding:0 1rem 0 2.75rem;font-size:.9rem;outline:none;transition:border-color .15s}
 .search-input::placeholder{color:var(--muted-2)}
-.search-input:focus{border-color:var(--sky)}
-.filter-right{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
-.seg{display:inline-flex;align-items:center;gap:.25rem;border-radius:.5rem;background:var(--seg-bg);padding:.25rem}
-.seg button{border-radius:.375rem;padding:.375rem .75rem;font-size:.75rem;font-weight:600;color:var(--muted);transition:.15s;white-space:nowrap}
+.search-input:focus{border-color:var(--blue)}
+.filter-right{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem}
+@media(min-width:640px){.filter-right{flex-direction:row;align-items:center}}
+.seg{display:inline-flex;align-items:center;gap:.25rem;border-radius:.8rem;border:1px solid var(--border);background:var(--seg-bg);padding:.25rem}
+.seg button{border-radius:.6rem;padding:.45rem .9rem;font-size:.82rem;font-weight:600;color:var(--text-2);transition:.15s;white-space:nowrap}
 .seg button:hover{color:var(--text)}
-.seg button.active{background:var(--seg-act);color:var(--seg-act-txt);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.sort-sel{min-height:38px;border-radius:.5rem;border:1px solid var(--border);background:var(--card);padding:.375rem .75rem;font-size:.75rem;font-weight:500;color:var(--text-2);outline:none}
-.sort-sel:focus{border-color:var(--sky)}
+.seg button.active{background:var(--blue-btn);color:#fff}
+.sort-wrap{position:relative;display:inline-flex;align-items:center}
+.sort-wrap svg{position:absolute;left:.8rem;width:.95rem;height:.95rem;color:var(--text-2);pointer-events:none}
+.sort-sel{height:2.65rem;border-radius:.8rem;border:1px solid var(--border);background:var(--card);padding:0 1rem 0 2.2rem;font-size:.82rem;font-weight:600;color:var(--text);outline:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+.sort-sel:focus{border-color:var(--blue)}
 
-/* Batch Cards Grid (exact 1 -> 2 -> 3 -> 4 cols) */
-.batch-grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
-@media(min-width:520px){.batch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1024px){.batch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1280px){.batch-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.bcard{display:flex;flex-direction:column;overflow:hidden;border-radius:.75rem;border:1px solid var(--border);background:var(--card);transition:border-color .15s}
-.bcard:hover{border-color:var(--border-h)}
-.bthumb{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:var(--card-deep);cursor:pointer}
+/* Batch Cards Grid — 1 col mobile, 2 col tablet/small-desktop, 3-4 col wide */
+.batch-grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:1.15rem;margin-top:1.35rem}
+@media(min-width:560px){.batch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.batch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1360px){.batch-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bcard{display:flex;flex-direction:column;overflow:hidden;border-radius:1rem;border:1px solid var(--border);background:var(--card);transition:border-color .18s,transform .18s}
+.bcard:hover{border-color:var(--border-h);transform:translateY(-2px)}
+.bthumb{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:#000;cursor:pointer}
 .bthumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
 .bcard:hover .bthumb img{transform:scale(1.03)}
+.bm-float{position:absolute;top:.7rem;right:.7rem;width:2.35rem;height:2.35rem;border-radius:.65rem;background:rgba(6,12,26,.78);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);color:#f8fafc;display:flex;align-items:center;justify-content:center;transition:.15s;z-index:2}
+.bm-float:hover{background:rgba(14,165,233,.9);border-color:#38bdf8}
+.bm-float.saved{background:#0284c7;border-color:#38bdf8;color:#fff}
 .bbody{display:flex;flex:1;flex-direction:column;justify-content:space-between;padding:1rem}
-.btitle{font-family:"Plus Jakarta Sans",sans-serif;font-size:1rem;font-weight:600;line-height:1.375;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
-.bmeta{margin-top:.375rem;display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:var(--muted)}
-.saved-lbl{font-weight:500;color:var(--sky)}
-.bacts{margin-top:1rem;display:flex;align-items:center;gap:.5rem}
-.bacts .btn-pri{flex:1}
+.btitle{font-family:"Plus Jakarta Sans",sans-serif;font-size:.98rem;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.bmeta{margin-top:.35rem;font-size:.78rem;color:var(--muted)}
+.explore-btn{margin-top:.95rem;width:100%;min-height:40px;border-radius:.65rem;font-size:.82rem;font-weight:700}
 
 /* Batch Detail Header */
-.bhead{padding:1.25rem}
-.bhead-top{display:flex;flex-direction:column;gap:1rem}
+.card{border-radius:1rem;border:1px solid var(--border);background:var(--card)}
+.bhead{padding:1.15rem}
+.bhead-top{display:flex;flex-direction:column;gap:.9rem}
 @media(min-width:640px){.bhead-top{flex-direction:row;align-items:center;justify-content:space-between}}
-.bhead-left{display:flex;align-items:flex-start;gap:.875rem;min-width:0}
-.back-sq{margin-top:.125rem;width:2.5rem;height:2.5rem;border-radius:.5rem;border:1px solid var(--border);background:var(--card-sub);color:var(--text);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s}
+.bhead-left{display:flex;align-items:flex-start;gap:.8rem;min-width:0}
+.back-sq{width:2.5rem;height:2.5rem;border-radius:.7rem;border:1px solid var(--border);background:var(--card-2);color:var(--text);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .back-sq:hover{border-color:var(--border-h)}
-.bhead-title{font-size:1.25rem;font-weight:700;letter-spacing:-.025em;line-height:1.3}
-@media(min-width:640px){.bhead-title{font-size:1.5rem}}
-.bhead-meta{margin-top:.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.75rem;color:var(--muted)}
-.bhead-bar{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:.75rem}
+.bhead-title{font-size:1.25rem;font-weight:800;line-height:1.28}
+.bhead-meta{margin-top:.2rem;font-size:.78rem;color:var(--muted);display:flex;gap:.5rem;flex-wrap:wrap}
+.bhead-bar{margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:.75rem}
 @media(min-width:640px){.bhead-bar{flex-direction:row;align-items:center;justify-content:space-between}}
-.bhead-bar .seg{align-self:flex-start;background:var(--card-deep);border:1px solid var(--border)}
-.bhead-bar .seg button.active{background:var(--card-sub);color:var(--text)}
-.bhead-search{position:relative;width:100%}
-@media(min-width:640px){.bhead-search{width:18rem}}
-.bhead-search input{background:var(--card-deep);padding:.5rem .75rem .5rem 2.25rem}
-.bhead-search svg{left:.75rem}
 
-/* Breadcrumbs */
-.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem;font-size:.75rem;font-weight:500;color:var(--text-2);margin-top:1.25rem}
-.crumbs button{padding:.25rem .5rem;border-radius:.375rem;transition:.15s}
-.crumbs button:hover{background:var(--card-sub);color:var(--text)}
-.crumbs button.cur{font-weight:600;color:var(--text)}
-
-/* Folder Cards Grid (exact 340055.jpg look) */
-.fgrid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:1rem;margin-top:1.25rem}
+/* Breadcrumbs & Folder Grid */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--text-2);margin-top:1.15rem}
+.crumbs button{padding:.3rem .6rem;border-radius:.5rem;background:var(--card);border:1px solid var(--border)}
+.crumbs button.cur{color:var(--text);border-color:var(--blue)}
+.fgrid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:.9rem;margin-top:1.15rem}
 @media(min-width:640px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.fcard{display:flex;align-items:center;gap:.875rem;padding:.875rem;border-radius:.75rem;border:1px solid var(--border);background:var(--card);text-align:left;width:100%;transition:border-color .15s}
-.fcard:hover{border-color:var(--sky)}
-.fthumb{width:5rem;height:3.5rem;border-radius:.5rem;overflow:hidden;background:var(--card-deep);flex-shrink:0}
+.fcard{display:flex;align-items:center;gap:.85rem;padding:.85rem;border-radius:.85rem;border:1px solid var(--border);background:var(--card);text-align:left;width:100%;transition:border-color .15s}
+.fcard:hover{border-color:var(--blue)}
+.fthumb{width:4.4rem;height:3.25rem;border-radius:.6rem;overflow:hidden;background:var(--card-2);flex-shrink:0}
 .fthumb img{width:100%;height:100%;object-fit:cover}
 .finfo{min-width:0;flex:1}
-.ftitle-row{display:flex;align-items:center;gap:.375rem}
-.ftitle-row svg{width:1rem;height:1rem;color:var(--sky);flex-shrink:0}
-.ftitle{font-family:"Plus Jakarta Sans",sans-serif;font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fsub{margin-top:.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.75rem;color:var(--muted)}
-.fchev{width:1rem;height:1rem;color:var(--muted-2);flex-shrink:0;transition:transform .15s}
-.fcard:hover .fchev{transform:translateX(2px)}
+.ftitle-row{display:flex;align-items:center;gap:.35rem}
+.ftitle-row svg{width:1rem;height:1rem;color:var(--blue);flex-shrink:0}
+.ftitle{font-family:"Plus Jakarta Sans",sans-serif;font-size:.88rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsub{margin-top:.2rem;font-size:.75rem;color:var(--muted)}
+.fchev{width:1rem;height:1rem;color:var(--muted-2);flex-shrink:0}
 
 /* Lecture & PDF Rows */
-.sec-lbl{font-family:"Plus Jakarta Sans",sans-serif;font-size:.875rem;font-weight:600;color:var(--text-2);margin:1.5rem 0 .75rem}
-.item-list{display:flex;flex-direction:column;gap:.625rem;margin-top:1.25rem}
+.sec-lbl{font-family:"Plus Jakarta Sans",sans-serif;font-size:.88rem;font-weight:700;color:var(--text-2);margin:1.35rem 0 .7rem}
+.item-list{display:flex;flex-direction:column;gap:.65rem;margin-top:1.15rem}
 .sec-lbl + .item-list{margin-top:0}
-.lcard{display:flex;flex-direction:column;justify-content:space-between;gap:1rem;padding:1rem;border-radius:.75rem;border:1px solid var(--border);background:var(--card);transition:border-color .15s}
+.lcard{display:flex;flex-direction:column;justify-content:space-between;gap:.9rem;padding:.95rem;border-radius:.85rem;border:1px solid var(--border);background:var(--card);transition:border-color .15s}
 @media(min-width:640px){.lcard{flex-direction:row;align-items:center}}
 .lcard:hover{border-color:var(--border-h)}
-.lcard.is-playing{border-color:var(--sky)}
-.lleft{display:flex;align-items:flex-start;gap:.875rem;min-width:0;flex:1;cursor:pointer}
-@media(min-width:640px){.lleft{align-items:center}}
-.lthumb{width:6rem;height:4rem;border-radius:.5rem;overflow:hidden;background:var(--card-deep);flex-shrink:0}
+.lcard.is-playing{border-color:var(--blue)}
+.lleft{display:flex;align-items:center;gap:.85rem;min-width:0;flex:1;cursor:pointer}
+.lthumb{width:5.5rem;height:3.6rem;border-radius:.55rem;overflow:hidden;background:#000;flex-shrink:0}
 .lthumb img{width:100%;height:100%;object-fit:cover}
-.picon{width:2.75rem;height:2.75rem;border-radius:.5rem;background:var(--sky-bg);color:var(--sky-txt);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.ltitle{font-family:"Plus Jakarta Sans",sans-serif;font-size:.875rem;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media(min-width:640px){.ltitle{font-size:1rem}}
+.picon{width:2.75rem;height:2.75rem;border-radius:.65rem;background:var(--tg-bg);border:1px solid var(--tg-border);color:var(--tg-txt);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ltitle{font-family:"Plus Jakarta Sans",sans-serif;font-size:.9rem;font-weight:600;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lmeta{margin-top:.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;font-size:.75rem;color:var(--muted)}
 .lacts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;flex-shrink:0}
-.done-badge{color:var(--em-icon);font-weight:600}
 
-/* Video Player + Split PDF (exact lg:grid-cols-12 / 7+5) */
-.player-wrap{margin-top:1.25rem;padding:1rem;border-radius:.75rem;border:1px solid var(--border);background:var(--card)}
-.player-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.875rem}
+/* Player */
+.player-wrap{margin-top:1.15rem;padding:1rem;border-radius:1rem;border:1px solid var(--border);background:var(--card)}
+.player-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.8rem}
 .player-grid{display:grid;grid-template-columns:1fr;gap:1rem}
 @media(min-width:1024px){.player-grid.split{grid-template-columns:repeat(12,minmax(0,1fr))}.player-grid.split .p-vid-col{grid-column:span 7}.player-grid.split .p-pdf-col{grid-column:span 5}}
 .video-box{position:relative;aspect-ratio:16/9;width:100%;background:#000;border-radius:.75rem;overflow:hidden}
@@ -199,44 +178,37 @@ main.main-wrap{flex:1;padding:1.5rem 0 3rem}
 .player-bar{margin-top:.75rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
 .player-bar-grp{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 .player-status{margin-top:.5rem;font-size:.75rem;color:var(--muted)}
-.split-pane{display:flex;flex-direction:column;height:520px;border-radius:.75rem;border:1px solid var(--border);background:var(--card-deep);overflow:hidden}
-@media(min-width:1024px){.split-pane{height:600px}}
-.split-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.625rem .875rem;border-bottom:1px solid var(--border);background:var(--card)}
+.split-pane{display:flex;flex-direction:column;height:520px;border-radius:.75rem;border:1px solid var(--border);background:var(--bg);overflow:hidden}
+.split-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.6rem .85rem;border-bottom:1px solid var(--border);background:var(--card)}
 .split-pane iframe{flex:1;width:100%;border:0;background:#fff}
 
-/* Modals (Startup Welcome & Full PDF Viewer) */
-.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(2,6,24,.75);backdrop-filter:blur(4px);padding:1rem}
+/* Welcome Modal — exact 346684 & 346698 */
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(3,7,18,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:1.25rem}
 .modal.open{display:flex}
-.wmodal{position:relative;width:100%;max-width:28rem;border-radius:1rem;border:1px solid var(--border);background:var(--card);padding:1.5rem;text-align:center;box-shadow:0 25px 50px -12px rgba(0,0,0,.4)}
-@media(min-width:640px){.wmodal{padding:2rem}}
-.wclose{position:absolute;top:.875rem;right:.875rem;width:2.25rem;height:2.25rem;border-radius:.5rem;display:flex;align-items:center;justify-content:center;color:var(--muted)}
-.wclose:hover{background:var(--card-sub);color:var(--text)}
-.wlogo{width:5rem;height:5rem;border-radius:1rem;object-fit:cover;margin:0 auto;border:1px solid var(--border)}
-.wtitle{margin-top:1rem;font-size:1.35rem;font-weight:700;letter-spacing:-.025em}
-.wlinks{margin-top:1.5rem;display:flex;flex-direction:column;gap:.625rem}
-@media(min-width:640px){.wlinks{flex-direction:row}}
-.wlinks a{flex:1;min-height:42px;font-size:.875rem}
-.btn-em-tint{border:1px solid var(--em-border);background:var(--em-bg);color:var(--em-txt)}
-.btn-em-tint:hover{filter:brightness(1.06)}
-.wstart{margin-top:1rem;width:100%;min-height:44px;font-size:.875rem}
+.wmodal{position:relative;width:100%;max-width:24.5rem;border-radius:1.25rem;border:1px solid var(--border-h);background:var(--card);padding:2rem 1.5rem 1.65rem;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.wlogo{width:5.25rem;height:5.25rem;border-radius:1.15rem;object-fit:cover;margin:0 auto;border:1.5px solid var(--border-h)}
+.wtitle{margin-top:1.1rem;font-size:1.35rem;font-weight:800;letter-spacing:-.01em;text-transform:uppercase;line-height:1.25}
+.wlinks{margin-top:1.35rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.wstart{margin-top:.85rem;width:100%;min-height:46px;font-size:.92rem;font-weight:700;border-radius:.8rem}
 
+/* PDF Modal */
 .pdf-modal{padding:0}
 @media(min-width:640px){.pdf-modal{padding:1rem}}
 .pdf-box{display:flex;flex-direction:column;width:100%;height:100%;background:var(--card);overflow:hidden}
-@media(min-width:640px){.pdf-box{border-radius:.75rem;border:1px solid var(--border)}}
-.pdf-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1rem;border-bottom:1px solid var(--border);flex-wrap:wrap}
-.pdf-body{position:relative;flex:1;background:var(--card-deep)}
+@media(min-width:640px){.pdf-box{border-radius:.85rem;border:1px solid var(--border)}}
+.pdf-head{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.75rem 1rem;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.pdf-body{position:relative;flex:1;background:var(--bg)}
 .pdf-body iframe{width:100%;height:100%;border:0;background:#fff}
 
-.empty-box{border-radius:.75rem;border:1px solid var(--border);background:var(--card);padding:2.5rem 1.5rem;text-align:center}
+.empty-box{border-radius:1rem;border:1px solid var(--border);background:var(--card);padding:2.5rem 1.5rem;text-align:center}
 .empty-box p{color:var(--muted);font-size:.875rem;margin-top:.35rem}
-.toast{position:fixed;left:50%;bottom:1.25rem;transform:translateX(-50%);z-index:90;background:var(--card);border:1px solid var(--sky);color:var(--text);padding:.6rem 1rem;border-radius:.65rem;font-size:.82rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.4);display:none}
+.toast{position:fixed;left:50%;bottom:1.25rem;transform:translateX(-50%);z-index:90;background:var(--card);border:1px solid var(--blue);color:var(--text);padding:.6rem 1rem;border-radius:.7rem;font-size:.82rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.45);display:none}
 .toast.show{display:block}
-.footer{border-top:1px solid var(--border);padding:1.5rem 0;margin-top:auto}
-.footer-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;font-size:.75rem;color:var(--muted)}
-.footer-links{display:flex;align-items:center;gap:1rem}
-.footer-links a:hover{color:var(--text);text-decoration:underline}
-.spin{width:2.25rem;height:2.25rem;border-radius:999px;border:3px solid var(--border);border-top-color:var(--sky);animation:sp 1s linear infinite;margin:0 auto}
+.footer{border-top:1px solid var(--border);padding:1.4rem 0;margin-top:auto}
+.footer-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;font-size:.78rem;color:var(--muted)}
+.footer-links{display:flex;align-items:center;gap:1.1rem}
+.footer-links a:hover{color:var(--text)}
+.spin{width:2.2rem;height:2.2rem;border-radius:999px;border:3px solid var(--border);border-top-color:var(--blue);animation:sp 1s linear infinite;margin:0 auto}
 @keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
@@ -246,14 +218,16 @@ main.main-wrap{flex:1;padding:1.5rem 0 3rem}
     <div class="container navbar-in">
       <div class="nav-brand" id="navBrand">
         <img src="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg" alt="VEER">
-        <span>VEER</span>
+        <span>VEER CODEX TERMS</span>
       </div>
-      <nav class="nav-links">
-        <button class="nav-link" id="navAllBatches">All Batches</button>
-        <a class="nav-link" href="https://t.me/veer_free_batch" target="_blank" rel="noopener noreferrer">Telegram</a>
-        <a class="nav-link" href="https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <div class="nav-right">
+        <nav class="nav-desk-links">
+          <button class="nav-link" id="navAllBatches">Batches</button>
+          <a class="nav-link" href="https://t.me/veer_free_batch" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a class="nav-link" href="https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </nav>
         <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle Dark/Light Theme"></button>
-      </nav>
+      </div>
     </div>
   </header>
 
@@ -265,7 +239,7 @@ main.main-wrap{flex:1;padding:1.5rem 0 3rem}
 
   <footer class="footer">
     <div class="container footer-in">
-      <span>VEER</span>
+      <span>VEER CODEX TERMS</span>
       <div class="footer-links">
         <a href="https://t.me/veer_free_batch" target="_blank" rel="noopener noreferrer">Telegram Channel</a>
         <a href="https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
@@ -274,25 +248,25 @@ main.main-wrap{flex:1;padding:1.5rem 0 3rem}
   </footer>
 </div>
 
-<!-- Startup Welcome Modal -->
+<!-- Startup Welcome Modal (Exact 346684 & 346698) -->
 <div class="modal" id="welcomeModal">
   <div class="wmodal">
-    <button class="wclose" id="welcomeClose" aria-label="Close">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-    </button>
     <img class="wlogo" src="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg" alt="VEER">
-    <h2 class="wtitle font-display">VEER</h2>
+    <h2 class="wtitle font-display">VEER<br>CODEX TERMS</h2>
     <div class="wlinks">
-      <a class="btn btn-sky" href="https://t.me/veer_free_batch" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-tg-tint" href="https://t.me/veer_free_batch" target="_blank" rel="noopener noreferrer">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
-        <span>Join Telegram</span>
+        <span>Telegram</span>
       </a>
-      <a class="btn btn-em-tint" href="https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-wa-tint" href="https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R" target="_blank" rel="noopener noreferrer">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-        <span>Join WhatsApp</span>
+        <span>WhatsApp</span>
       </a>
     </div>
-    <button class="btn btn-pri wstart" id="welcomeStart">Start Learning</button>
+    <button class="btn btn-blue wstart" id="welcomeStart">
+      <span>Start Learning</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
   </div>
 </div>
 
@@ -301,15 +275,15 @@ main.main-wrap{flex:1;padding:1.5rem 0 3rem}
   <div class="pdf-box">
     <div class="pdf-head">
       <div style="display:flex;align-items:center;gap:.6rem;min-width:0;flex:1">
-        <svg width="20" height="20" style="color:var(--sky);flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-        <h2 id="pdfModalTitle" class="font-display" style="font-size:.95rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PDF Viewer</h2>
+        <svg width="20" height="20" style="color:var(--blue);flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        <h2 id="pdfModalTitle" class="font-display" style="font-size:.95rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PDF Viewer</h2>
       </div>
-      <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
-        <button class="btn btn-pri" style="min-height:36px" id="btnPdfWeb">Web View</button>
-        <button class="btn btn-out" style="min-height:36px" id="btnPdfGview">Google Viewer</button>
-        <a class="btn btn-tg" style="min-height:36px" id="pdfDlBtn" href="#" target="_blank" rel="noopener noreferrer">Download PDF</a>
-        <a class="btn btn-out" style="min-height:36px" id="pdfTabBtn" href="#" target="_blank" rel="noopener noreferrer">New Tab</a>
-        <button class="icon-btn" id="pdfCloseBtn" aria-label="Close PDF">
+      <div style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap">
+        <button class="btn btn-blue btn-sm" id="btnPdfWeb">Web View</button>
+        <button class="btn btn-out btn-sm" id="btnPdfGview">Google Viewer</button>
+        <a class="btn btn-wa-tint btn-sm" id="pdfDlBtn" href="#" target="_blank" rel="noopener noreferrer">Download PDF</a>
+        <a class="btn btn-out btn-sm" id="pdfTabBtn" href="#" target="_blank" rel="noopener noreferrer">New Tab</a>
+        <button class="icon-btn" style="width:2.2rem;height:2.2rem" id="pdfCloseBtn" aria-label="Close PDF">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
@@ -324,11 +298,11 @@ main.main-wrap{flex:1;padding:1.5rem 0 3rem}
 const LOGO = "https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg";
 const TG = "https://t.me/veer_free_batch";
 const WA = "https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R";
-const BATCH_INDEX = [{"id":"user-gateway-classes-cse-3rd-sem","title":"Gateway Classes CSE 3rd sem","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":31,"pdfs":29,"chunk":"chunk_1.json"},{"id":"user-code-with-harry","title":"Code With Harry","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":187,"pdfs":19,"chunk":"chunk_1.json"},{"id":"user-generative-ai-chatgpt-copilot-ai-agents-masterclass","title":"Generative AI, ChatGPT, Copilot & AI Agents Masterclass","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":181,"pdfs":9,"chunk":"chunk_1.json"},{"id":"user-ai-coder-complete-claude-code-coding-agent","title":"AI Coder: Complete Claude Code & Coding Agent","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":115,"pdfs":119,"chunk":"chunk_1.json"},{"id":"user-davinci-resolve-mastery-the-complete-video-editing-bootcamp","title":"DaVinci Resolve Mastery The Complete Video Editing Bootcamp","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":254,"pdfs":30,"chunk":"chunk_1.json"},{"id":"user-openclaw-run-powerful-autonomous-ai-agents-securely-2026","title":"OpenClaw Run Powerful & Autonomous AI Agents Securely 2026","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":40,"pdfs":5,"chunk":"chunk_1.json"},{"id":"user-hacking-courses","title":"Hacking Courses","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":139,"pdfs":3,"chunk":"chunk_1.json"},{"id":"user-rahul-malodia-all-courses","title":"Rahul Malodia all Courses","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":64,"pdfs":7,"chunk":"chunk_1.json"},{"id":"user-1st-year-new-batche-2026","title":"1st year new batche 2026","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":47,"pdfs":60,"chunk":"chunk_1.json"},{"id":"user-data-analysis","title":"Data Analysis","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":199,"pdfs":144,"chunk":"chunk_1.json"},{"id":"user-ai-engineering-accelerator-program","title":"AI Engineering Accelerator Program","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":29,"pdfs":34,"chunk":"chunk_1.json"},{"id":"user-guardeer-trading-course","title":"GUARDEER Trading Course","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":15,"pdfs":0,"chunk":"chunk_1.json"},{"id":"user-tarun-speaks-editing-course","title":"Tarun Speaks Editing course","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":61,"pdfs":17,"chunk":"chunk_1.json"},{"id":"user-master-blogging-seo-like-a-pro","title":"Master Blogging & SEO Like a Pro!!","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":41,"pdfs":0,"chunk":"chunk_1.json"},{"id":"user-chaicode-genai-2026","title":"ChaiCode GenAI 2026","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":23,"pdfs":0,"chunk":"chunk_1.json"},{"id":"user-generative-ai-wizard-course","title":"Generative Ai Wizard Course","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":100,"pdfs":198,"chunk":"chunk_1.json"},{"id":"user-c-programming-bootcamp-the-complete-c-language-course","title":"C Programming Bootcamp The Complete C Language Course","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":64,"pdfs":0,"chunk":"chunk_1.json"},{"id":"user-web-dev-simplified","title":"Web Dev Simplified","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":290,"pdfs":2,"chunk":"chunk_1.json"},{"id":"adca-advance-diploma-in-computer-application","title":"ADVANCE DIPLOMA IN COMPUTER APPLICATION","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":957,"pdfs":0,"chunk":"chunk_1.json"},{"id":"allen-data-allen-batch","title":"Allen Batch","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":5104,"pdfs":0,"chunk":"chunk_1.json"},{"id":"apnikaksha-apni-kaksha","title":"Apni Kaksha","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":4358,"pdfs":9474,"chunk":"chunk_1.json"},{"id":"campus-campus","title":"CAMPUS X DSMP 2.0","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":398,"pdfs":68,"chunk":"chunk_1.json"},{"id":"chaicode-chai-code","title":"CHAI CODE","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":50,"pdfs":0,"chunk":"chunk_1.json"},{"id":"codewithharry-code-with-harry","title":"CODE WITH HARRY","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":239,"pdfs":67,"chunk":"chunk_1.json"},{"id":"dataClass110-development-operations","title":"Development Operations","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":22,"pdfs":37,"chunk":"chunk_1.json"},{"id":"drop-vivek-bindra-courses","title":"Vivek Bindra Courses","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":10,"pdfs":0,"chunk":"chunk_1.json"},{"id":"earners-earners","title":"EARNERS","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":49,"pdfs":21,"chunk":"chunk_1.json"},{"id":"harkirat-harkirat-cohort","title":"HARKIRAT COHORT","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":250,"pdfs":46,"chunk":"chunk_1.json"},{"id":"hhld-aws-nodejs-masterclass","title":"AWS & NodeJS Masterclass","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":22,"pdfs":0,"chunk":"chunk_1.json"},{"id":"ineuron-ineuron-data-analytics","title":"INEURON DATA ANALYTICS","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":181,"pdfs":16,"chunk":"chunk_1.json"},{"id":"jasonfedin-c-for-beginners","title":"C FOR BEGINNERS","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":87,"pdfs":191,"chunk":"chunk_1.json"},{"id":"jrf-jrf","title":"JRF","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":365,"pdfs":346,"chunk":"chunk_1.json"},{"id":"love-supreme-course","title":"SUPREME COURSE","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":212,"pdfs":0,"chunk":"chunk_1.json"},{"id":"modeling-financial-modeling-fundamentals","title":"Financial Modeling Fundamentals","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":60,"pdfs":70,"chunk":"chunk_1.json"},{"id":"otherbatch-gateway-1st-year","title":"GATEWAY 1ST YEAR","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":527,"pdfs":709,"chunk":"chunk_1.json"},{"id":"photographics-photograpics","title":"PHOTOGRAPICS","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":158,"pdfs":1,"chunk":"chunk_1.json"},{"id":"poh-professor-of-how-3d","title":"PROFESSOR OF HOW 3D","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":15,"pdfs":0,"chunk":"chunk_1.json"},{"id":"pwskill-full-stack-web-development-1-0","title":"Full Stack Web Development 1.0","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":200,"pdfs":0,"chunk":"chunk_1.json"},{"id":"shreyansh-web-dev-cohort","title":"WEB DEV COHORT","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":570,"pdfs":2,"chunk":"chunk_1.json"},{"id":"trading-trading","title":"TRADING","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":115,"pdfs":0,"chunk":"chunk_1.json"},{"id":"udemy-udemy","title":"UDEMY","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":821,"pdfs":41,"chunk":"chunk_1.json"},{"id":"wedding-wedding-mastery-bundle-course","title":"Wedding Mastery Bundle Course","thumb":"https://i.ibb.co/jk6vt5By/1790267464720.png","total":223,"pdfs":0,"chunk":"chunk_1.json"}];
+const BATCH_INDEX = [{"id":"user-gateway-classes-cse-3rd-sem","title":"Gateway Classes CSE 3rd sem","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1795362032-321.jpg","total":31,"pdfs":29,"chunk":"chunk_1.json"},{"id":"user-code-with-harry","title":"Code With Harry","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1795368292-458.jpg","total":187,"pdfs":19,"chunk":"chunk_1.json"},{"id":"user-generative-ai-chatgpt-copilot-ai-agents-masterclass","title":"Generative AI, ChatGPT, Copilot & AI Agents Masterclass","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1795370310-512.jpg","total":181,"pdfs":9,"chunk":"chunk_1.json"},{"id":"user-ai-coder-complete-claude-code-coding-agent","title":"AI Coder: Complete Claude Code & Coding Agent","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1795371831-525.jpg","total":115,"pdfs":119,"chunk":"chunk_1.json"},{"id":"user-davinci-resolve-mastery-the-complete-video-editing-bootcamp","title":"DaVinci Resolve Mastery The Complete Video Editing Bootcamp","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1795373580-554.jpg","total":254,"pdfs":30,"chunk":"chunk_1.json"},{"id":"user-openclaw-run-powerful-autonomous-ai-agents-securely-2026","title":"OpenClaw Run Powerful & Autonomous AI Agents Securely 2026","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1795376483-586.jpg","total":40,"pdfs":5,"chunk":"chunk_1.json"},{"id":"user-hacking-courses","title":"Hacking Courses","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1795379493-613.jpg","total":139,"pdfs":3,"chunk":"chunk_1.json"},{"id":"user-rahul-malodia-all-courses","title":"Rahul Malodia all Courses","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1795404233-771.jpg","total":64,"pdfs":7,"chunk":"chunk_1.json"},{"id":"user-1st-year-new-batche-2026","title":"1st year new batche 2026","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1795406263-782.jpg","total":47,"pdfs":60,"chunk":"chunk_1.json"},{"id":"user-data-analysis","title":"Data Analysis","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1795672591-984.jpg","total":199,"pdfs":144,"chunk":"chunk_1.json"},{"id":"user-ai-engineering-accelerator-program","title":"AI Engineering Accelerator Program","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1795756322-1015.jpg","total":29,"pdfs":34,"chunk":"chunk_1.json"},{"id":"user-guardeer-trading-course","title":"GUARDEER Trading Course","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1795797138-1039.jpg","total":15,"pdfs":0,"chunk":"chunk_1.json"},{"id":"user-tarun-speaks-editing-course","title":"Tarun Speaks Editing course","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1795797608-1051.jpg","total":61,"pdfs":17,"chunk":"chunk_1.json"},{"id":"user-master-blogging-seo-like-a-pro","title":"Master Blogging & SEO Like a Pro!!","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1796900235-1213.jpg","total":41,"pdfs":0,"chunk":"chunk_1.json"},{"id":"user-chaicode-genai-2026","title":"ChaiCode GenAI 2026","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1796990201-1341.jpg","total":23,"pdfs":0,"chunk":"chunk_1.json"},{"id":"user-generative-ai-wizard-course","title":"Generative Ai Wizard Course","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1796990433-1353.jpg","total":100,"pdfs":198,"chunk":"chunk_1.json"},{"id":"user-c-programming-bootcamp-the-complete-c-language-course","title":"C Programming Bootcamp The Complete C Language Course","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1797083648-1387.jpg","total":64,"pdfs":0,"chunk":"chunk_1.json"},{"id":"user-web-dev-simplified","title":"Web Dev Simplified","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1797085838-1756.jpg","total":290,"pdfs":2,"chunk":"chunk_1.json"},{"id":"adca-advance-diploma-in-computer-application","title":"ADVANCE DIPLOMA IN COMPUTER APPLICATION","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fadca.jpg","total":957,"pdfs":0,"chunk":"chunk_1.json"},{"id":"allen-data-allen-batch","title":"Allen Batch","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fallen.png","total":5104,"pdfs":0,"chunk":"chunk_1.json"},{"id":"apnikaksha-apni-kaksha","title":"Apni Kaksha","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fak.png","total":4358,"pdfs":9474,"chunk":"chunk_1.json"},{"id":"campus-campus","title":"CAMPUS X DSMP 2.0","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1797083306-1376.jpg","total":398,"pdfs":68,"chunk":"chunk_1.json"},{"id":"chaicode-chai-code","title":"CHAI CODE","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1795366748-423.jpg","total":50,"pdfs":0,"chunk":"chunk_1.json"},{"id":"codewithharry-code-with-harry","title":"CODE WITH HARRY","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fharry.jpg","total":239,"pdfs":67,"chunk":"chunk_1.json"},{"id":"dataClass110-development-operations","title":"Development Operations","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fdevops.png","total":22,"pdfs":37,"chunk":"chunk_1.json"},{"id":"drop-vivek-bindra-courses","title":"Vivek Bindra Courses","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fdropshipping.jpg","total":10,"pdfs":0,"chunk":"chunk_1.json"},{"id":"earners-earners","title":"EARNERS","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2FEARNERS.jpg","total":49,"pdfs":21,"chunk":"chunk_1.json"},{"id":"harkirat-harkirat-cohort","title":"HARKIRAT COHORT","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcohort.jpg","total":250,"pdfs":46,"chunk":"chunk_1.json"},{"id":"hhld-aws-nodejs-masterclass","title":"AWS & NodeJS Masterclass","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fkeerti.jpg","total":22,"pdfs":0,"chunk":"chunk_1.json"},{"id":"ineuron-ineuron-data-analytics","title":"INEURON DATA ANALYTICS","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fineuron.jpg","total":181,"pdfs":16,"chunk":"chunk_1.json"},{"id":"jasonfedin-c-for-beginners","title":"C FOR BEGINNERS","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fjasonfedin.jpg","total":87,"pdfs":191,"chunk":"chunk_1.json"},{"id":"jrf-jrf","title":"JRF","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fcustom-1797083593-1384.jpg","total":365,"pdfs":346,"chunk":"chunk_1.json"},{"id":"love-supreme-course","title":"SUPREME COURSE","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fsupreme.jpg","total":212,"pdfs":0,"chunk":"chunk_1.json"},{"id":"modeling-financial-modeling-fundamentals","title":"Financial Modeling Fundamentals","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Ffmf.jpg","total":60,"pdfs":70,"chunk":"chunk_1.json"},{"id":"otherbatch-gateway-1st-year","title":"GATEWAY 1ST YEAR","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fgw.jpg","total":527,"pdfs":709,"chunk":"chunk_1.json"},{"id":"photographics-photograpics","title":"PHOTOGRAPICS","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fphotographics.jpg","total":158,"pdfs":1,"chunk":"chunk_1.json"},{"id":"poh-professor-of-how-3d","title":"PROFESSOR OF HOW 3D","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fpoh.png","total":15,"pdfs":0,"chunk":"chunk_1.json"},{"id":"pwskill-full-stack-web-development-1-0","title":"Full Stack Web Development 1.0","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fpwskill.jpg","total":200,"pdfs":0,"chunk":"chunk_1.json"},{"id":"shreyansh-web-dev-cohort","title":"WEB DEV COHORT","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2FShreyansh.webp","total":570,"pdfs":2,"chunk":"chunk_1.json"},{"id":"trading-trading","title":"TRADING","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Ftrading.jpg","total":115,"pdfs":0,"chunk":"chunk_1.json"},{"id":"udemy-udemy","title":"UDEMY","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Fudemy.jpg","total":821,"pdfs":41,"chunk":"chunk_1.json"},{"id":"wedding-wedding-mastery-bundle-course","title":"Wedding Mastery Bundle Course","thumb":"/api/img?url=https%3A%2F%2Fstream.codextrms.in%2Fimage%2Frajaa.jpg","total":223,"pdfs":0,"chunk":"chunk_1.json"}];
 const BATCH_META = new Map(BATCH_INDEX.map(b => [b.id, b]));
 
 const KEYS = {
-  STATE: 'veer_ui_state_v1',
+  STATE: 'veer_codex_state_v2',
   SAVED: 'veer_saved_batches_v1',
   THEME: 'veer_theme_v1',
   POS: 'veer_watch_positions_v1',
@@ -338,12 +312,12 @@ const KEYS = {
 
 const ICO = {
   send: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>',
-  wa: '<svg width="16" height="16" style="color:var(--em-icon)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>',
+  wa: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>',
-  arrowR: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+  sort: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/></svg>',
   arrowL: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',
   bm: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
-  bmOk: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/><path d="m9 10 2 2 4-4"/></svg>',
+  bmOk: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg>',
   folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
   chevR: '<svg class="fchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
   play: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>',
@@ -351,9 +325,9 @@ const ICO = {
   doc: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',
   ext: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
   dl: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>',
-  refresh: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
-  sun: '<svg width="16" height="16" style="color:#fbbf24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
-  moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>'
+  refresh: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+  sun: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+  moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>'
 };
 
 const batchCache = new Map();
@@ -422,10 +396,10 @@ window.addEventListener('scroll', () => { clearTimeout(scTimer); scTimer = setTi
 
 function closeWelcome(){
   document.getElementById('welcomeModal').classList.remove('open');
-  try { sessionStorage.setItem('veer_welcome_done', '1'); } catch(_) {}
+  try { sessionStorage.setItem('veer_welcome_v2', '1'); } catch(_) {}
 }
 
-// ─── Exact 1-Step History Management ───
+// ─── 1-Step Back Navigation ───
 function buildHash(s){
   if (s.view !== 'batch' || !s.batchId) return '#home';
   let h = '#batch/' + encodeURIComponent(s.batchId);
@@ -447,7 +421,6 @@ function pushStep(patch){
   history.pushState(snap, '', buildHash(snap));
   saveState();
 }
-
 function uiBack(){
   if (historyDepth > 0) { history.back(); return; }
   if (state.pdfId) { closePdfDom(); state.pdfId = ''; return; }
@@ -496,7 +469,7 @@ function navHome(){
   window.scrollTo(0, 0);
 }
 
-// ─── Flat <=10MB Chunk Loader (RAM Cached + Inflight Dedup) ───
+// ─── Flat <=10MB Chunk Loader with RAM Cache ───
 async function loadBatchData(bid){
   if (batchCache.has(bid)) {
     currentBatch = batchCache.get(bid);
@@ -531,7 +504,7 @@ async function loadBatchData(bid){
   }
 }
 
-// ─── Exact Original Folder Tree Builder (matches original De(e)) ───
+// ─── Folder Tree Builder ───
 function buildFolderTree(batch){
   if (batch.folderTree && batch.folderTree.length > 0) {
     const map = new Map();
@@ -639,7 +612,6 @@ function resolveTrail(tree, ids){
   }
   return trail;
 }
-
 function findLesson(lid){ return (currentBatch?.lessons || []).find(x => String(x.id) === String(lid)); }
 function findPdf(pid){
   const p = (currentBatch?.allPdfs || []).find(x => String(x.id) === String(pid));
@@ -651,7 +623,7 @@ function findPdf(pid){
   return null;
 }
 
-// ─── Render Home (Exact 340054.jpg UI) ───
+// ─── Render Home (Exact 346683 & 346697) ───
 function renderHome(){
   const q = state.homeSearch.trim().toLowerCase();
   let list = BATCH_INDEX.filter(b => {
@@ -670,66 +642,60 @@ function renderHome(){
     return `
       <article class="bcard">
         <div class="bthumb" data-act="open-batch" data-id="${esc(b.id)}">
-          <img src="${esc(b.thumb || LOGO)}" alt="${esc(b.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.src=LOGO">
+          <img src="${esc(b.thumb || LOGO)}" alt="${esc(b.title)}" loading="lazy" onerror="this.onerror=null;this.src=LOGO">
+          <button class="bm-float ${sv?'saved':''}" data-act="save-batch" data-id="${esc(b.id)}" aria-label="Save batch" title="${sv?'Saved':'Save batch'}">${sv?ICO.bmOk:ICO.bm}</button>
         </div>
         <div class="bbody">
           <div>
             <h2 class="btitle" data-act="open-batch" data-id="${esc(b.id)}">${esc(b.title)}</h2>
-            <div class="bmeta">
-              <span class="font-mono">${b.total} lectures</span>
-              ${sv ? '<span>·</span><span class="saved-lbl">Saved</span>' : ''}
-            </div>
+            <div class="bmeta font-mono">${b.total} Lectures</div>
           </div>
-          <div class="bacts">
-            <button class="btn btn-pri" data-act="open-batch" data-id="${esc(b.id)}"><span>Open Batch</span>${ICO.arrowR}</button>
-            <button class="btn btn-sq ${sv?'btn-sky':'btn-out'}" data-act="save-batch" data-id="${esc(b.id)}" aria-label="Save batch" title="${sv?'Saved':'Save batch'}">${sv?ICO.bmOk:ICO.bm}</button>
-          </div>
+          <button class="btn btn-blue explore-btn" data-act="open-batch" data-id="${esc(b.id)}">Explore Batch</button>
         </div>
       </article>`;
   }).join('');
 
   document.getElementById('app').innerHTML = `
-    <section class="card hero">
-      <div class="hero-in">
-        <div>
-          <h1 class="font-display">VEER</h1>
-          <p>Browse structured study batches, explore chapter-wise lectures and PDF notes, watch with speed and quality controls, and bookmark your active batches locally.</p>
-        </div>
-        <div class="hero-btns">
-          <a class="btn btn-lg btn-tg" href="${TG}" target="_blank" rel="noopener noreferrer">${ICO.send}<span>Join Telegram</span></a>
-          <a class="btn btn-lg btn-wa" href="${WA}" target="_blank" rel="noopener noreferrer">${ICO.wa}<span>Join WhatsApp</span></a>
-        </div>
+    <section class="hero-sec">
+      <h1 class="hero-title font-display">VEER CODEX TERMS</h1>
+      <p class="hero-sub">Browse all study batches, lecture playlists, topic folders, and downloadable PDF notes in one fast, distraction-free learning workspace.</p>
+      <div class="hero-btns">
+        <a class="btn btn-tg-tint" href="${TG}" target="_blank" rel="noopener noreferrer">${ICO.send}<span>Join Telegram</span></a>
+        <a class="btn btn-wa-tint" href="${WA}" target="_blank" rel="noopener noreferrer">${ICO.wa}<span>Join WhatsApp</span></a>
       </div>
     </section>
 
-    <section class="filter-row">
+    <section class="filter-bar">
       <div class="search-wrap">
         ${ICO.search}
-        <input class="search-input" id="homeSearchInput" type="search" value="${esc(state.homeSearch)}" placeholder="Search batches or topics...">
+        <input class="search-input" id="homeSearchInput" type="search" value="${esc(state.homeSearch)}" placeholder="Search batches by title or topic...">
       </div>
       <div class="filter-right">
         <div class="seg">
           <button class="${state.homeFilter==='all'?'active':''}" data-act="home-filter" data-val="all">All Batches (${BATCH_INDEX.length})</button>
           <button class="${state.homeFilter==='saved'?'active':''}" data-act="home-filter" data-val="saved">Saved (${savedIds.size})</button>
         </div>
-        <select class="sort-sel" id="homeSortSelect">
-          <option value="default" ${state.homeSort==='default'?'selected':''}>Sort: Featured</option>
-          <option value="title-asc" ${state.homeSort==='title-asc'?'selected':''}>Sort: Title A–Z</option>
-          <option value="lectures-desc" ${state.homeSort==='lectures-desc'?'selected':''}>Sort: Most Lectures</option>
-          <option value="saved-first" ${state.homeSort==='saved-first'?'selected':''}>Sort: Saved First</option>
-        </select>
+        <div class="sort-wrap">
+          ${ICO.sort}
+          <select class="sort-sel" id="homeSortSelect">
+            <option value="default" ${state.homeSort==='default'?'selected':''}>Sort: Default</option>
+            <option value="title-asc" ${state.homeSort==='title-asc'?'selected':''}>Sort: Title A–Z</option>
+            <option value="lectures-desc" ${state.homeSort==='lectures-desc'?'selected':''}>Sort: Most Lectures</option>
+            <option value="saved-first" ${state.homeSort==='saved-first'?'selected':''}>Sort: Saved First</option>
+          </select>
+        </div>
       </div>
     </section>
 
     ${list.length ? `<div class="batch-grid">${cards}</div>` : `
-      <div class="empty-box" style="margin-top:2rem">
-        <h3 class="font-display" style="font-size:1rem;font-weight:600">${state.homeFilter==='saved'?'No saved batches yet':'No matching batches found'}</h3>
-        <p>${state.homeFilter==='saved'?'Click the bookmark button on any batch card to save it here for quick access.':'Try clearing your search query or switching back to All Batches.'}</p>
+      <div class="empty-box" style="margin-top:1.5rem">
+        <h3 class="font-display" style="font-size:1rem;font-weight:700">${state.homeFilter==='saved'?'No saved batches yet':'No matching batches found'}</h3>
+        <p>${state.homeFilter==='saved'?'Tap the bookmark icon on any batch card to save it here.':'Try clearing your search query or switching back to All Batches.'}</p>
       </div>`}
   `;
 }
 
-// ─── Render Batch View (Exact 340055.jpg UI) ───
+// ─── Render Batch View ───
 function renderBatch(){
   if (!currentBatch || !currentTree) return;
   const b = currentBatch;
@@ -763,19 +729,19 @@ function renderBatch(){
     return `
       <article class="lcard ${playing?'is-playing':''}">
         <div class="lleft" data-act="watch" data-id="${esc(l.id)}" data-split="0">
-          <div class="lthumb"><img src="${esc(l.thumb || b.thumb || LOGO)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.src=LOGO"></div>
+          <div class="lthumb"><img src="${esc(l.thumb || b.thumb || LOGO)}" alt="" loading="lazy" onerror="this.onerror=null;this.src=LOGO"></div>
           <div style="min-width:0;flex:1">
             <h3 class="ltitle">${esc(l.title)}</h3>
             <div class="lmeta">
               ${sub ? `<span>${esc(sub)}</span>` : ''}
-              ${notes.length ? `${sub?'<span>·</span>':''}<span style="color:var(--sky);font-weight:500">${notes.length} PDF${notes.length>1?'s':''} attached</span>` : ''}
-              ${done ? '<span>·</span><span class="done-badge">✓ Watched</span>' : ''}
+              ${notes.length ? `${sub?'<span>·</span>':''}<span style="color:var(--blue);font-weight:600">${notes.length} PDF${notes.length>1?'s':''}</span>` : ''}
+              ${done ? '<span>·</span><span style="color:var(--wa-txt);font-weight:700">✓ Watched</span>' : ''}
             </div>
           </div>
         </div>
         <div class="lacts">
-          <button class="btn btn-pri" data-act="watch" data-id="${esc(l.id)}" data-split="0">${ICO.play}<span>Watch</span></button>
-          ${notes.length ? `<button class="btn btn-sky" data-act="watch" data-id="${esc(l.id)}" data-split="1">${ICO.split}<span>Watch + PDF</span></button>` : ''}
+          <button class="btn btn-blue btn-sm" data-act="watch" data-id="${esc(l.id)}" data-split="0">${ICO.play}<span>Watch</span></button>
+          ${notes.length ? `<button class="btn btn-tg-tint btn-sm" data-act="watch" data-id="${esc(l.id)}" data-split="1">${ICO.split}<span>Watch + PDF</span></button>` : ''}
         </div>
       </article>`;
   };
@@ -788,13 +754,13 @@ function renderBatch(){
         <div class="lleft" data-act="view-pdf" data-id="${esc(p.id)}">
           <div class="picon">${ICO.doc}</div>
           <div style="min-width:0;flex:1">
-            <h3 class="ltitle" style="font-size:.9rem">${esc(p.title)}</h3>
+            <h3 class="ltitle">${esc(p.title)}</h3>
             ${sub ? `<div class="lmeta"><span>${esc(sub)}</span></div>` : ''}
           </div>
         </div>
         <div class="lacts">
-          <button class="btn btn-pri" data-act="view-pdf" data-id="${esc(p.id)}">${ICO.ext}<span>View PDF</span></button>
-          <a class="btn btn-out" href="${dlHref}" target="_blank" rel="noopener noreferrer">${ICO.dl}<span>Download</span></a>
+          <button class="btn btn-blue btn-sm" data-act="view-pdf" data-id="${esc(p.id)}">${ICO.ext}<span>View PDF</span></button>
+          <a class="btn btn-out btn-sm" href="${dlHref}" target="_blank" rel="noopener noreferrer">${ICO.dl}<span>Download</span></a>
         </div>
       </article>`;
   };
@@ -808,29 +774,26 @@ function renderBatch(){
       </nav>` : '';
     const fHtml = folders.length ? `<div class="fgrid">${folders.map(f => `
       <button class="fcard" data-act="open-folder" data-id="${esc(f.id)}">
-        <div class="fthumb"><img src="${esc(f.thumb || LOGO)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.src=LOGO"></div>
+        <div class="fthumb"><img src="${esc(f.thumb || LOGO)}" alt="" loading="lazy" onerror="this.onerror=null;this.src=LOGO"></div>
         <div class="finfo">
           <div class="ftitle-row">${ICO.folder}<h3 class="ftitle">${esc(f.title)}</h3></div>
-          <div class="fsub font-mono">
-            <span>${f.totalLectures} lectures</span>
-            ${f.totalPdfs > 0 ? `<span>·</span><span>${f.totalPdfs} PDFs</span>` : ''}
-          </div>
+          <div class="fsub font-mono">${f.totalLectures} lectures${f.totalPdfs > 0 ? ` · ${f.totalPdfs} PDFs` : ''}</div>
         </div>
         ${ICO.chevR}
       </button>`).join('')}</div>` : '';
     const lHtml = directLessons.length ? `<h2 class="sec-lbl">Lectures (${directLessons.length})</h2><div class="item-list">${directLessons.map(lessonRow).join('')}</div>` : '';
     const nHtml = directNotes.length ? `<h2 class="sec-lbl">PDFs &amp; Notes (${directNotes.length})</h2><div class="item-list">${directNotes.map(pdfRow).join('')}</div>` : '';
-    bodyHtml = crumbsHtml + fHtml + lHtml + nHtml + (!folders.length && !directLessons.length && !directNotes.length ? '<div class="empty-box" style="margin-top:1.25rem"><p>No topics or lectures found in this section.</p></div>' : '');
+    bodyHtml = crumbsHtml + fHtml + lHtml + nHtml + (!folders.length && !directLessons.length && !directNotes.length ? '<div class="empty-box" style="margin-top:1.15rem"><p>No topics or lectures found in this section.</p></div>' : '');
   } else if (state.tab === 'lectures') {
     const slice = allLessons.slice(0, state.showCount);
     bodyHtml = slice.length
-      ? `<div class="item-list">${slice.map(lessonRow).join('')}</div>` + (allLessons.length > state.showCount ? `<div style="text-align:center;margin-top:1rem"><button class="btn btn-out btn-lg" data-act="load-more">Load More Lectures (${allLessons.length - state.showCount} remaining)</button></div>` : '')
-      : '<div class="empty-box" style="margin-top:1.25rem"><p>No lectures matched your search.</p></div>';
+      ? `<div class="item-list">${slice.map(lessonRow).join('')}</div>` + (allLessons.length > state.showCount ? `<div style="text-align:center;margin-top:1rem"><button class="btn btn-out" data-act="load-more">Load More Lectures (${allLessons.length - state.showCount} remaining)</button></div>` : '')
+      : '<div class="empty-box" style="margin-top:1.15rem"><p>No lectures matched your search.</p></div>';
   } else {
     const slice = allPdfs.slice(0, state.showCount);
     bodyHtml = slice.length
-      ? `<div class="item-list">${slice.map(pdfRow).join('')}</div>` + (allPdfs.length > state.showCount ? `<div style="text-align:center;margin-top:1rem"><button class="btn btn-out btn-lg" data-act="load-more">Load More PDFs (${allPdfs.length - state.showCount} remaining)</button></div>` : '')
-      : '<div class="empty-box" style="margin-top:1.25rem"><p>No PDFs or study notes available in this batch.</p></div>';
+      ? `<div class="item-list">${slice.map(pdfRow).join('')}</div>` + (allPdfs.length > state.showCount ? `<div style="text-align:center;margin-top:1rem"><button class="btn btn-out" data-act="load-more">Load More PDFs (${allPdfs.length - state.showCount} remaining)</button></div>` : '')
+      : '<div class="empty-box" style="margin-top:1.15rem"><p>No PDFs or study notes available in this batch.</p></div>';
   }
 
   document.getElementById('app').innerHTML = `
@@ -847,10 +810,7 @@ function renderBatch(){
             </div>
           </div>
         </div>
-        <div style="display:flex;align-items:center;gap:.5rem;flex-shrink:0">
-          <button class="btn ${sv?'btn-sky':'btn-out'}" data-act="save-batch" data-id="${esc(bid)}">${sv?ICO.bmOk:ICO.bm}<span>${sv?'Saved':'Save Batch'}</span></button>
-          <button class="btn btn-out btn-sq" data-act="refresh-batch" title="Refresh">${ICO.refresh}</button>
-        </div>
+        <button class="btn btn-sm ${sv?'btn-tg-tint':'btn-out'}" data-act="save-batch" data-id="${esc(bid)}">${sv?ICO.bmOk:ICO.bm}<span>${sv?'Saved':'Save Batch'}</span></button>
       </div>
 
       <div class="bhead-bar">
@@ -859,9 +819,9 @@ function renderBatch(){
           <button class="${state.tab==='lectures'?'active':''}" data-act="set-tab" data-tab="lectures">All Lectures (${(b.lessons||[]).length})</button>
           <button class="${state.tab==='pdfs'?'active':''}" data-act="set-tab" data-tab="pdfs">All PDFs (${(b.allPdfs||[]).length})</button>
         </div>
-        <div class="search-wrap bhead-search">
+        <div class="search-wrap" style="max-width:20rem">
           ${ICO.search}
-          <input class="search-input" id="batchSearchInput" type="search" value="${esc(state.batchSearch)}" placeholder="${state.tab==='pdfs'?'Search PDFs or notes...':state.tab==='lectures'?'Search all lectures...':'Filter folders or lessons...'}">
+          <input class="search-input" style="height:2.5rem" id="batchSearchInput" type="search" value="${esc(state.batchSearch)}" placeholder="${state.tab==='pdfs'?'Search PDFs or notes...':state.tab==='lectures'?'Search all lectures...':'Filter folders or lessons...'}">
         </div>
       </div>
     </section>
@@ -888,25 +848,25 @@ function renderPlayerShell(){
           <h2 class="font-display" style="font-size:1rem;font-weight:700;line-height:1.3">${esc(activeLesson.title)}</h2>
           <div style="font-size:.75rem;color:var(--muted);margin-top:.15rem">${esc([activeLesson.chapter, activeLesson.unit].filter(Boolean).join(' · '))}</div>
         </div>
-        <button class="btn btn-out" data-act="back">✕ Close Player</button>
+        <button class="btn btn-out btn-sm" data-act="back">✕ Close Player</button>
       </div>
       <div class="player-grid ${splitPdfNote?'split':''}">
         <div class="p-vid-col">
           <div class="video-box"><video id="videoEl" controls playsinline preload="metadata"></video></div>
           <div class="player-bar">
             <div class="player-bar-grp">
-              <button class="btn btn-out" ${idx>0?'':'disabled'} data-act="step-lesson" data-delta="-1">⏮ Prev</button>
-              <button class="btn btn-out" ${idx>=0&&idx<list.length-1?'':'disabled'} data-act="step-lesson" data-delta="1">Next ⏭</button>
-              <button class="btn btn-out" data-act="seek-rel" data-sec="-10">-10s</button>
-              <button class="btn btn-out" data-act="seek-rel" data-sec="10">+10s</button>
-              <select class="sort-sel" id="speedSelect" style="min-height:38px">
+              <button class="btn btn-out btn-sm" ${idx>0?'':'disabled'} data-act="step-lesson" data-delta="-1">⏮ Prev</button>
+              <button class="btn btn-out btn-sm" ${idx>=0&&idx<list.length-1?'':'disabled'} data-act="step-lesson" data-delta="1">Next ⏭</button>
+              <button class="btn btn-out btn-sm" data-act="seek-rel" data-sec="-10">-10s</button>
+              <button class="btn btn-out btn-sm" data-act="seek-rel" data-sec="10">+10s</button>
+              <select class="sort-sel" id="speedSelect" style="height:38px;padding:0 .75rem">
                 ${[0.5,0.75,1,1.25,1.5,1.75,2,2.5,3].map(s=>`<option value="${s}" ${state.speed===s?'selected':''}>${s}x</option>`).join('')}
               </select>
             </div>
             <div class="player-bar-grp">
-              ${notes.length ? `<button class="btn btn-sky" data-act="toggle-split">${ICO.split}<span>${splitPdfNote?'Hide PDF':'Split PDF ('+notes.length+')'}</span></button>` : ''}
-              <button class="btn btn-out" data-act="fresh-link">${ICO.refresh}<span>Fresh Link</span></button>
-              <a class="btn btn-pri" href="${dlHref}" target="_blank" rel="noopener noreferrer">${ICO.dl}<span>Download MP4</span></a>
+              ${notes.length ? `<button class="btn btn-tg-tint btn-sm" data-act="toggle-split">${ICO.split}<span>${splitPdfNote?'Hide PDF':'Split PDF ('+notes.length+')'}</span></button>` : ''}
+              <button class="btn btn-out btn-sm" data-act="fresh-link">${ICO.refresh}<span>Fresh Link</span></button>
+              <a class="btn btn-blue btn-sm" href="${dlHref}" target="_blank" rel="noopener noreferrer">${ICO.dl}<span>Download MP4</span></a>
             </div>
           </div>
           <div class="player-status" id="videoStatus">Loading stream...</div>
@@ -917,8 +877,8 @@ function renderPlayerShell(){
             <div class="split-head">
               <span style="font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(splitPdfNote.title)}</span>
               <div style="display:flex;gap:.4rem;flex-shrink:0">
-                ${notes.length > 1 ? `<select class="sort-sel" id="splitNoteSel" style="min-height:32px;max-width:130px">${notes.map(n=>`<option value="${esc(n.id)}" ${String(n.id)===String(splitPdfNote.id)?'selected':''}>${esc(n.title)}</option>`).join('')}</select>` : ''}
-                <button class="btn btn-pri" style="min-height:32px;padding:.25rem .65rem" data-act="view-pdf" data-id="${esc(splitPdfNote.id)}">Expand</button>
+                ${notes.length > 1 ? `<select class="sort-sel" id="splitNoteSel" style="height:32px;padding:0 .5rem;max-width:130px">${notes.map(n=>`<option value="${esc(n.id)}" ${String(n.id)===String(splitPdfNote.id)?'selected':''}>${esc(n.title)}</option>`).join('')}</select>` : ''}
+                <button class="btn btn-blue btn-sm" style="min-height:32px;padding:.25rem .65rem" data-act="view-pdf" data-id="${esc(splitPdfNote.id)}">Expand</button>
               </div>
             </div>
             <iframe id="splitPdfFrame" src="about:blank"></iframe>
@@ -1011,10 +971,8 @@ async function openPdfDom(pid){
 
 function setPdfMode(mode){
   modalPdf.mode = mode;
-  document.getElementById('btnPdfWeb').className = 'btn ' + (mode==='web'?'btn-pri':'btn-out');
-  document.getElementById('btnPdfGview').className = 'btn ' + (mode==='gview'?'btn-pri':'btn-out');
-  document.getElementById('btnPdfWeb').style.minHeight = '36px';
-  document.getElementById('btnPdfGview').style.minHeight = '36px';
+  document.getElementById('btnPdfWeb').className = 'btn btn-sm ' + (mode==='web'?'btn-blue':'btn-out');
+  document.getElementById('btnPdfGview').className = 'btn btn-sm ' + (mode==='gview'?'btn-blue':'btn-out');
   const body = document.getElementById('pdfModalBody');
   if (!modalPdf.url) { body.innerHTML = '<div class="empty-box" style="margin:2rem"><p>Could not load PDF link.</p></div>'; return; }
   const src = mode === 'gview'
@@ -1028,34 +986,29 @@ function closePdfDom(){
   document.getElementById('pdfModalBody').innerHTML = '';
 }
 
-// ─── Unified Event Delegation (Zero apostrophe/special-char click bugs) ───
+// ─── Event Delegation ───
 document.getElementById('app').addEventListener('click', async (ev) => {
   const el = ev.target.closest('[data-act]');
   if (!el) return;
   const act = el.dataset.act;
   const id = el.dataset.id || '';
 
-  if (act === 'open-batch') {
-    state.batchSearch = ''; state.showCount = 60; activeLesson = null; splitPdfNote = null;
-    pushStep({ view:'batch', batchId:id, folderIds:[], tab:'topics', lessonId:'', split:false, pdfId:'' });
-    if (await loadBatchData(id)) { renderBatch(); window.scrollTo(0, 0); }
-    else navHome();
-  } else if (act === 'save-batch') {
+  if (act === 'save-batch') {
     ev.stopPropagation();
     if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
     try { localStorage.setItem(KEYS.SAVED, JSON.stringify([...savedIds])); } catch(_) {}
     if (state.view === 'home') renderHome(); else renderBatch();
+  } else if (act === 'open-batch') {
+    state.batchSearch = ''; state.showCount = 60; activeLesson = null; splitPdfNote = null;
+    pushStep({ view:'batch', batchId:id, folderIds:[], tab:'topics', lessonId:'', split:false, pdfId:'' });
+    if (await loadBatchData(id)) { renderBatch(); window.scrollTo(0, 0); }
+    else navHome();
   } else if (act === 'home-filter') {
-    state.homeFilter = el.dataset.val || 'all';
-    saveState(); renderHome();
+    state.homeFilter = el.dataset.val || 'all'; saveState(); renderHome();
   } else if (act === 'back') {
     uiBack();
-  } else if (act === 'refresh-batch') {
-    toast('Batch is up to date.');
-    renderBatch();
   } else if (act === 'set-tab') {
-    state.tab = el.dataset.tab || 'topics'; state.showCount = 60;
-    saveState(); renderBatch();
+    state.tab = el.dataset.tab || 'topics'; state.showCount = 60; saveState(); renderBatch();
   } else if (act === 'open-folder') {
     state.batchSearch = '';
     pushStep({ view:'batch', batchId:state.batchId, folderIds:[...state.folderIds, id], tab:'topics', lessonId:'', split:false, pdfId:'' });
@@ -1066,8 +1019,7 @@ document.getElementById('app').addEventListener('click', async (ev) => {
     pushStep({ view:'batch', batchId:state.batchId, folderIds:nextIds, tab:'topics', lessonId:'', split:false, pdfId:'' });
     renderBatch();
   } else if (act === 'load-more') {
-    state.showCount += 60;
-    renderBatch();
+    state.showCount += 60; renderBatch();
   } else if (act === 'watch') {
     const l = findLesson(id);
     if (!l) return;
@@ -1112,15 +1064,13 @@ document.getElementById('app').addEventListener('click', async (ev) => {
 
 document.getElementById('app').addEventListener('input', (ev) => {
   if (ev.target.id === 'homeSearchInput') {
-    state.homeSearch = ev.target.value;
-    saveState();
+    state.homeSearch = ev.target.value; saveState();
     const pos = ev.target.selectionStart;
     renderHome();
     const inp = document.getElementById('homeSearchInput');
     if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
   } else if (ev.target.id === 'batchSearchInput') {
-    state.batchSearch = ev.target.value; state.showCount = 60;
-    saveState();
+    state.batchSearch = ev.target.value; state.showCount = 60; saveState();
     const pos = ev.target.selectionStart;
     renderBatch();
     const inp = document.getElementById('batchSearchInput');
@@ -1142,11 +1092,9 @@ document.getElementById('app').addEventListener('change', async (ev) => {
   }
 });
 
-// Global UI buttons
 document.getElementById('navBrand').addEventListener('click', navHome);
 document.getElementById('navAllBatches').addEventListener('click', navHome);
 document.getElementById('themeBtn').addEventListener('click', toggleTheme);
-document.getElementById('welcomeClose').addEventListener('click', closeWelcome);
 document.getElementById('welcomeStart').addEventListener('click', closeWelcome);
 document.getElementById('welcomeModal').addEventListener('click', e => { if (e.target.id === 'welcomeModal') closeWelcome(); });
 document.getElementById('pdfCloseBtn').addEventListener('click', uiBack);
@@ -1155,7 +1103,6 @@ document.getElementById('btnPdfWeb').addEventListener('click', () => setPdfMode(
 document.getElementById('btnPdfGview').addEventListener('click', () => setPdfMode('gview'));
 window.addEventListener('keydown', e => { if (e.key === 'Escape' && state.pdfId) uiBack(); });
 
-// ─── Boot & Exact State Restore ───
 function parseHash(){
   const h = location.hash || '';
   if (!h.startsWith('#batch/')) return null;
@@ -1168,7 +1115,7 @@ function parseHash(){
 
 async function init(){
   updateThemeIcon();
-  if (!sessionStorage.getItem('veer_welcome_done')) {
+  if (!sessionStorage.getItem('veer_welcome_v2')) {
     document.getElementById('welcomeModal').classList.add('open');
   }
   const fromHash = parseHash();

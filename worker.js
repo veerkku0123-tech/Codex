@@ -88,6 +88,36 @@ async function fetchSigned(batchId, kind, id, forceRefresh) {
   return { ok: false, url: "", error: lastErr };
 }
 
+async function proxyImage(imgUrl) {
+  const attempts = [
+    {
+      url: `${UPSTREAM}/api/proxy/image?url=${encodeURIComponent(imgUrl)}`,
+      headers: { "User-Agent": UA, "Cookie": AUTH_COOKIE, "Referer": `${UPSTREAM}/%F0%9F%94%82` }
+    },
+    {
+      url: imgUrl,
+      headers: { "User-Agent": UA, "Referer": "https://stream.codextrms.in/" }
+    }
+  ];
+  for (const a of attempts) {
+    try {
+      const r = await fetch(a.url, { headers: a.headers, redirect: "follow" });
+      const ct = (r.headers.get("content-type") || "").toLowerCase();
+      if (r.ok && ct.startsWith("image/")) {
+        return new Response(r.body, {
+          status: 200,
+          headers: {
+            "Content-Type": ct,
+            "Cache-Control": "public, max-age=604800",
+            "Access-Control-Allow-Origin": "*"
+          }
+        });
+      }
+    } catch (_) {}
+  }
+  return Response.redirect("https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg", 302);
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") {
@@ -101,6 +131,12 @@ export default {
     const action = url.pathname.slice(5).split("/")[0] || "";
 
     if (action === "health") return jsonRes({ ok: true, brand: "VEER" });
+
+    if (action === "img") {
+      const imgUrl = url.searchParams.get("url") || "";
+      if (!imgUrl.startsWith("http")) return Response.redirect("https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg", 302);
+      return proxyImage(imgUrl);
+    }
 
     if (action === "resolve") {
       const batchId = url.searchParams.get("batchId") || "";
